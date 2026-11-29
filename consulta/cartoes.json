@@ -1,66 +1,203 @@
 {
   "cartoes": [
     {
-      "id": "cartao-exemplo-1",
-      "titulo": "Cartão de consulta de exemplo 1",
-      "resumo": "Texto de exemplo em uma linha para consulta rápida em atendimento.",
+      "id": "aposentadoria-idade-rural-indigena",
+      "titulo": "Aposentadoria por idade rural / indígena",
+      "resumo": "Segurado especial (trabalhador rural, pescador artesanal, extrativista ou indígena) com idade reduzida e 15 anos de atividade.",
       "projeto": [
-        "caminho-do-acordo",
-        "jefi",
-        "pop-rua"
+        "caminho-do-acordo"
       ],
       "categoria": "beneficio",
-      "preencherNoNomeDe": "Texto de exemplo",
       "requisitos": [
-        "Texto de exemplo para requisito 1.",
-        "Texto de exemplo para requisito 2 com **termo destacado**."
+        "Idade mínima: homem 60 anos; mulher 55 anos.",
+        "15 anos de atividade rural ou indígena, mesmo que descontínua."
       ],
       "quemTemDireito": [
-        "Texto de exemplo para o primeiro grupo.",
-        "Texto de exemplo para o segundo grupo."
+        "Trabalhadores rurais.",
+        "Pescadores artesanais.",
+        "Extrativistas.",
+        "Indígenas."
       ],
-      "carencia": "Texto de exemplo sobre a carência.",
+      "carencia": "180 meses (15 anos) de efetiva atividade.",
+      "preencherNoNomeDe": "Do próprio segurado. CONFERIR: o manual deixa em branco a seção \"Como preencher a inicial\" deste benefício.",
       "documentosEssenciais": [
-        "Texto de exemplo de documento essencial 1.",
-        "Texto de exemplo de documento essencial 2."
+        "Documento de identificação com foto e CPF.",
+        "Certidão de Exercício de Atividade Rural (CEAR).",
+        "Extrato do CNIS.",
+        "Comprovante de residência."
       ],
       "documentosComplementares": [
-        "Texto de exemplo de documento complementar 1.",
-        "Texto de exemplo de documento complementar 2."
+        "Notas fiscais de venda de produtos.",
+        "Bloco de produtor.",
+        "Certidão de nascimento.",
+        "Registro Administrativo de Nascimento de Indígena (RANI).",
+        "Outros documentos que ajudem a provar a atividade rural."
       ],
       "alertas": [
-        "Texto de exemplo de alerta 1.",
-        "Texto de exemplo de alerta 2."
+        "Confira a idade antes de montar a pasta: sem 60 anos (homem) ou 55 anos (mulher), o direito ainda não existe."
       ],
       "palavrasChave": [
-        "exemplo",
-        "atendimento",
-        "conferencia",
-        "checklist"
+        "aposentadoria",
+        "idade",
+        "rural",
+        "indígena",
+        "segurado especial",
+        "CEAR",
+        "RANI",
+        "180 meses",
+        "pescador",
+        "extrativista"
       ],
-      "fonte": "Material de exemplo, seção 1.1",
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 1",
       "status": "rascunho",
-      "revisadoEm": "2026-11-28"
+      "revisadoEm": "2026-11-29"
     },
     {
-      "id": "cartao-exemplo-2",
-      "categoria": "Categoria de exemplo B",
-      "titulo": "Cartão de consulta de exemplo 2",
-      "resumo": "Outro texto de exemplo para validar busca e filtros na página de consulta.",
-      "itens": [
-        "Ponto de verificação de exemplo A.",
-        "Ponto de verificação de exemplo B."
-      ]
+      "id": "salario-maternidade-rural-indigena",
+      "titulo": "Salário-maternidade rural / indígena",
+      "resumo": "Benefício para a segurada que se afasta por nascimento de filho, aborto não criminoso, adoção ou guarda judicial.",
+      "projeto": [
+        "caminho-do-acordo"
+      ],
+      "categoria": "beneficio",
+      "requisitos": [
+        "Afastamento por nascimento de filho(a), aborto não criminoso, adoção ou guarda judicial.",
+        "Segurada rural (indígena): comprovar atividade rural antes do parto. CONFERIR: período mínimo de atividade exigido (a lei fala em 10 meses imediatamente anteriores ao parto para a segurada especial)."
+      ],
+      "quemTemDireito": [
+        "Todos os segurados, urbanos e rurais.",
+        "Segurados rurais (indígenas): com comprovação de atividade rural antes do parto."
+      ],
+      "carencia": "O manual não informa a carência. CONFERIR.",
+      "preencherNoNomeDe": "Da mãe.",
+      "documentosEssenciais": [
+        "Documento de identificação com foto e CPF.",
+        "Extrato do CNIS.",
+        "Certidão de nascimento do filho.",
+        "Conforme o caso: termo de guarda ou decisão judicial de adoção; atestado médico em caso de aborto não criminoso.",
+        "Certidão de Exercício de Atividade Rural (CEAR)."
+      ],
+      "documentosComplementares": [
+        "Registro Administrativo de Nascimento de Indígena (RANI).",
+        "Carteira de vacinação do filho.",
+        "Caderneta da gestante.",
+        "Certidão de casamento.",
+        "Outros documentos que ajudem a provar a atividade rural."
+      ],
+      "alertas": [
+        "A inicial deve ser preenchida no nome da mãe."
+      ],
+      "palavrasChave": [
+        "salário-maternidade",
+        "maternidade",
+        "parto",
+        "nascimento",
+        "adoção",
+        "guarda",
+        "aborto",
+        "rural",
+        "indígena",
+        "mãe"
+      ],
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 2",
+      "status": "rascunho",
+      "revisadoEm": "2026-11-29"
     },
     {
-      "id": "cartao-exemplo-3",
-      "categoria": "Categoria de exemplo A",
-      "titulo": "Cartão de consulta de exemplo 3",
-      "resumo": "Modelo de cartão reutilizável definido em arquivo JSON.",
-      "itens": [
-        "Observação de exemplo 1.",
-        "Observação de exemplo 2."
-      ]
+      "id": "pensao-por-morte",
+      "titulo": "Pensão por morte",
+      "resumo": "Benefício dos dependentes de segurado falecido (ou com morte presumida) que mantinha a qualidade de segurado.",
+      "projeto": [
+        "caminho-do-acordo"
+      ],
+      "categoria": "beneficio",
+      "requisitos": [
+        "Óbito ou morte presumida do segurado que mantinha a qualidade de segurado."
+      ],
+      "quemTemDireito": [
+        "Classe 1: cônjuge, companheiro(a) (união estável) e filhos menores de 21 anos ou inválidos/com deficiência. A dependência econômica é presumida.",
+        "Classe 2: pais do segurado falecido. A dependência econômica precisa ser comprovada.",
+        "Irmãos menores de 21 anos ou inválidos/com deficiência. A dependência econômica precisa ser comprovada. CONFERIR: o manual lista os irmãos junto da classe 2; na lei eles formam outra classe, que só tem direito na ausência das anteriores."
+      ],
+      "carencia": "O benefício em si não exige carência. CONFERIR: o tempo de casamento ou de união estável e o número de contribuições do segurado influenciam a duração da pensão do cônjuge ou companheiro(a).",
+      "preencherNoNomeDe": "Do dependente.",
+      "documentosEssenciais": [
+        "Identificação dos dependentes requerentes (RG e CPF).",
+        "Certidão de óbito do segurado (ou sentença de morte presumida).",
+        "Extrato do CNIS do falecido.",
+        "Certidão de Exercício de Atividade Rural (CEAR) do falecido.",
+        "Cônjuge: certidão de casamento.",
+        "Companheiro(a): documentos que comprovem a união estável (comprovantes de residência no mesmo nome, conta conjunta etc.)."
+      ],
+      "documentosComplementares": [],
+      "alertas": [
+        "A inicial deve ser preenchida no nome do dependente.",
+        "Dependência econômica: presumida para a classe 1; precisa ser comprovada para pais e irmãos."
+      ],
+      "palavrasChave": [
+        "pensão",
+        "morte",
+        "óbito",
+        "dependente",
+        "cônjuge",
+        "companheiro",
+        "união estável",
+        "filhos",
+        "pais",
+        "irmãos",
+        "morte presumida"
+      ],
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 3",
+      "status": "rascunho",
+      "revisadoEm": "2026-11-29"
+    },
+    {
+      "id": "auxilio-reclusao",
+      "titulo": "Auxílio-reclusão",
+      "resumo": "Benefício dos dependentes do segurado de baixa renda que está preso em regime fechado.",
+      "projeto": [
+        "caminho-do-acordo"
+      ],
+      "categoria": "beneficio",
+      "requisitos": [
+        "O segurado deve estar efetivamente preso, em regime fechado. Regime aberto ou semiaberto não dá direito ao benefício.",
+        "Baixa renda: o segurado especial em economia familiar (subsistência), sem salário de contribuição no CNIS, é enquadrado como baixa renda (renda considerada zero na data da prisão).",
+        "Sem renda acumulada: o preso não pode receber remuneração de empresa, benefício por incapacidade (como auxílio-doença) ou aposentadoria do INSS durante o cárcere."
+      ],
+      "quemTemDireito": [
+        "Classe 1: cônjuge, companheiro(a) (união estável) e filhos menores de 21 anos ou inválidos/com deficiência. A dependência econômica é presumida.",
+        "Classe 2: pais do segurado. A dependência econômica precisa ser comprovada. CONFERIR: o manual diz \"segurado falecido\"; o texto parece copiado da pensão por morte.",
+        "Irmãos menores de 21 anos ou inválidos/com deficiência. A dependência econômica precisa ser comprovada. CONFERIR: classe dos irmãos, como na pensão por morte."
+      ],
+      "carencia": "24 meses de atividade rural (segurado especial) imediatamente anteriores à data da prisão.",
+      "preencherNoNomeDe": "Do dependente.",
+      "documentosEssenciais": [
+        "Atestado de Permanência Carcerária (ou declaração de cárcere), emitido pela unidade prisional, atestando o efetivo recolhimento e o regime fechado.",
+        "Documentos de identificação (RG e CPF) dos dependentes.",
+        "Documento que comprove o parentesco ou vínculo: certidão de casamento, escritura de união estável ou certidão de nascimento dos filhos.",
+        "Certidão de Exercício de Atividade Rural (CEAR) dos dependentes e do preso.",
+        "Extrato do CNIS dos dependentes e do preso."
+      ],
+      "documentosComplementares": [],
+      "alertas": [
+        "O atestado de permanência carcerária deve ser renovado a cada 3 meses junto ao INSS.",
+        "Regime aberto ou semiaberto não dá direito ao benefício.",
+        "A inicial deve ser preenchida no nome do dependente."
+      ],
+      "palavrasChave": [
+        "auxílio-reclusão",
+        "reclusão",
+        "preso",
+        "prisão",
+        "cárcere",
+        "regime fechado",
+        "baixa renda",
+        "dependente",
+        "atestado carcerário"
+      ],
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 4",
+      "status": "rascunho",
+      "revisadoEm": "2026-11-29"
     }
   ]
 }
