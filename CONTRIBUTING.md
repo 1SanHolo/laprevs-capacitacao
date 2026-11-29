@@ -158,17 +158,63 @@ Ao abrir `#/simulados`, a plataforma lerá `casos/index.json` automaticamente e 
 
 ## Como adicionar um cartão de consulta rápida
 
-Edite `consulta/cartoes.json` e adicione um novo objeto ao array `cartoes`:
+Os cartões ficam em `consulta/cartoes.json`, dentro do array `cartoes`.
+
+### Modelo completo do cartão
+
+Somente `id` e `titulo` são obrigatórios; todos os demais campos são opcionais (seções vazias não aparecem na página de detalhe `#/consulta/:id`):
+
+- `id`: identificador único do cartão (usado na rota `#/consulta/<id>`).
+- `titulo`: título exibido na lista e no topo do cartão.
+- `resumo`: frase curta de uma linha exibida na lista.
+- `projeto`: array com um ou mais projetos (`"caminho-do-acordo"`, `"jefi"`, `"pop-rua"`).
+- `categoria`: `"beneficio"`, `"documento"` ou `"procedimento"`.
+- `preencherNoNomeDe`: texto curto exibido em destaque no topo do detalhe (ex.: `"da mãe"`).
+- `requisitos`: array de textos exibidos na seção recolhível **Requisitos**.
+- `quemTemDireito`: array de textos exibidos na seção recolhível **Quem tem direito**.
+- `carencia`: texto exibido na seção recolhível **Carência**.
+- `documentosEssenciais`: array de textos exibidos como checklist interativo em **Documentos essenciais**.
+- `documentosComplementares`: array de textos exibidos como checklist interativo em **Documentos complementares**.
+- `alertas`: array de textos exibidos na seção recolhível **Alertas**.
+- `palavrasChave`: array de termos extras considerados na busca da lista `#/consulta`.
+- `fonte`: referência curta exibida no cabeçalho do detalhe.
+- `status`: `"rascunho"` (exibe o selo **Em revisão**) ou `"revisado"`.
+- `revisadoEm`: data da última revisão em formato ISO (`"AAAA-MM-DD"`).
+
+> **Formatação segura:** os textos seguem a mesma regra das lições (sem HTML executado; apenas `**texto**` vira negrito). Nunca inclua dados de pessoas reais.
+
+### Exemplo copiável (`consulta/cartoes.json`)
 
 ```json
 {
   "id": "cartao-exemplo-4",
-  "categoria": "Categoria de exemplo A",
-  "titulo": "Título do cartão",
-  "resumo": "Texto curto para leitura rápida.",
-  "itens": [
-    "Item de verificação 1.",
-    "Item de verificação 2."
-  ]
+  "titulo": "Título do cartão de exemplo",
+  "resumo": "Texto curto de uma linha para a lista de consulta.",
+  "projeto": ["caminho-do-acordo", "jefi"],
+  "categoria": "beneficio",
+  "preencherNoNomeDe": "Texto curto em destaque",
+  "requisitos": [
+    "Requisito de exemplo 1.",
+    "Requisito de exemplo 2 com **destaque**."
+  ],
+  "quemTemDireito": [
+    "Grupo de exemplo 1.",
+    "Grupo de exemplo 2."
+  ],
+  "carencia": "Texto curto sobre a carência.",
+  "documentosEssenciais": [
+    "Documento essencial de exemplo 1.",
+    "Documento essencial de exemplo 2."
+  ],
+  "documentosComplementares": [
+    "Documento complementar de exemplo 1."
+  ],
+  "alertas": [
+    "Ponto de atenção de exemplo 1."
+  ],
+  "palavrasChave": ["palavra", "chave", "exemplo"],
+  "fonte": "Material de exemplo, seção 1.2",
+  "status": "rascunho",
+  "revisadoEm": "2026-11-28"
 }
 ```

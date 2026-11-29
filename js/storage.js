@@ -6,9 +6,12 @@
 
 const STORAGE_KEY = 'laprevs_capacitacao_progresso_v1';
 const PROFILE_KEY = 'laprevs_capacitacao_perfil_v1';
+const CONSULTA_CHECKLIST_KEY = 'laprevs_capacitacao_consulta_checklist_v1';
+const CONSULTA_FILTERS_KEY = 'laprevs_capacitacao_consulta_filtros_v1';
 
 const VALID_PROJETOS = new Set(['caminho-do-acordo', 'jefi', 'pop-rua']);
 const VALID_EXPERIENCIAS = new Set(['nunca', 'ja-participei', 'veterano']);
+const VALID_CATEGORIAS_CONSULTA = new Set(['todas', 'beneficio', 'documento', 'procedimento']);
 
 // Fallback em memória caso localStorage esteja bloqueado no navegador
 let memoryFallback = {
@@ -18,6 +21,8 @@ let memoryFallback = {
 };
 
 let profileMemoryFallback = null;
+let consultaChecklistMemoryFallback = {};
+let consultaFiltersMemoryFallback = null;
 
 function normalizeQuizScores(rawScores) {
   if (!rawScores || typeof rawScores !== 'object' || Array.isArray(rawScores)) {
@@ -279,4 +284,125 @@ export function setProjectFromEvent(projetoId) {
     experiencia: current.experiencia || null,
     pulado: false
   });
+}
+
+function normalizeConsultaChecklists(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return {};
+  }
+  const normalized = {};
+  for (const [cardId, items] of Object.entries(raw)) {
+    if (typeof cardId === 'string' && cardId.trim() !== '' && Array.isArray(items)) {
+      const cleanItems = Array.from(
+        new Set(items.filter((k) => typeof k === 'string' && k.trim() !== ''))
+      );
+      if (cleanItems.length > 0) {
+        normalized[cardId] = cleanItems;
+      }
+    }
+  }
+  return normalized;
+}
+
+function readRawConsultaChecklists() {
+  try {
+    const serialized = window.localStorage.getItem(CONSULTA_CHECKLIST_KEY);
+    if (!serialized) {
+      return normalizeConsultaChecklists(consultaChecklistMemoryFallback);
+    }
+    return normalizeConsultaChecklists(JSON.parse(serialized));
+  } catch (error) {
+    return normalizeConsultaChecklists(consultaChecklistMemoryFallback);
+  }
+}
+
+function writeRawConsultaChecklists(map) {
+  const normalized = normalizeConsultaChecklists(map);
+  consultaChecklistMemoryFallback = normalized;
+  try {
+    window.localStorage.setItem(CONSULTA_CHECKLIST_KEY, JSON.stringify(normalized));
+  } catch (error) {
+    // Mantém fallback em memória se localStorage falhar
+  }
+  return normalized;
+}
+
+export function getConsultaChecklist(cardId) {
+  if (!cardId) return [];
+  const all = readRawConsultaChecklists();
+  return all[cardId] || [];
+}
+
+export function setConsultaChecklistItem(cardId, itemKey, checked) {
+  if (!cardId || !itemKey) return getConsultaChecklist(cardId);
+  const all = readRawConsultaChecklists();
+  const set = new Set(all[cardId] || []);
+  if (checked) {
+    set.add(itemKey);
+  } else {
+    set.delete(itemKey);
+  }
+  const next = { ...all };
+  if (set.size > 0) {
+    next[cardId] = Array.from(set);
+  } else {
+    delete next[cardId];
+  }
+  const updated = writeRawConsultaChecklists(next);
+  return updated[cardId] || [];
+}
+
+export function clearConsultaChecklist(cardId) {
+  if (!cardId) return [];
+  const all = readRawConsultaChecklists();
+  if (!(cardId in all)) return [];
+  const next = { ...all };
+  delete next[cardId];
+  writeRawConsultaChecklists(next);
+  return [];
+}
+
+function normalizeConsultaFilters(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const q = typeof raw.q === 'string' ? raw.q : '';
+  const projeto =
+    raw.projeto === 'todos' || VALID_PROJETOS.has(raw.projeto) ? raw.projeto : 'todos';
+  const categoria = VALID_CATEGORIAS_CONSULTA.has(raw.categoria) ? raw.categoria : 'todas';
+  const priorityRef =
+    typeof raw.priorityRef === 'string' && VALID_PROJETOS.has(raw.priorityRef)
+      ? raw.priorityRef
+      : null;
+  return { q, projeto, categoria, priorityRef };
+}
+
+export function getConsultaFilters() {
+  try {
+    const serialized = window.sessionStorage.getItem(CONSULTA_FILTERS_KEY);
+    if (!serialized) {
+      return consultaFiltersMemoryFallback
+        ? normalizeConsultaFilters(consultaFiltersMemoryFallback)
+        : null;
+    }
+    return normalizeConsultaFilters(JSON.parse(serialized));
+  } catch (error) {
+    return consultaFiltersMemoryFallback
+      ? normalizeConsultaFilters(consultaFiltersMemoryFallback)
+      : null;
+  }
+}
+
+export function saveConsultaFilters({
+  q = '',
+  projeto = 'todos',
+  categoria = 'todas',
+  priorityRef = null
+} = {}) {
+  const normalized = normalizeConsultaFilters({ q, projeto, categoria, priorityRef });
+  consultaFiltersMemoryFallback = normalized;
+  try {
+    window.sessionStorage.setItem(CONSULTA_FILTERS_KEY, JSON.stringify(normalized));
+  } catch (error) {
+    // Mantém fallback em memória se sessionStorage estiver indisponível
+  }
+  return normalized;
 }

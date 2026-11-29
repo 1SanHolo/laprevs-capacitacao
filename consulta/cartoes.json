@@ -2,13 +2,45 @@
   "cartoes": [
     {
       "id": "cartao-exemplo-1",
-      "categoria": "Categoria de exemplo A",
       "titulo": "Cartão de consulta de exemplo 1",
-      "resumo": "Texto de exemplo para consulta rápida em atendimento.",
-      "itens": [
-        "Item de exemplo 1 para conferência rápida.",
-        "Item de exemplo 2 para conferência rápida."
-      ]
+      "resumo": "Texto de exemplo em uma linha para consulta rápida em atendimento.",
+      "projeto": [
+        "caminho-do-acordo",
+        "jefi",
+        "pop-rua"
+      ],
+      "categoria": "beneficio",
+      "preencherNoNomeDe": "Texto de exemplo",
+      "requisitos": [
+        "Texto de exemplo para requisito 1.",
+        "Texto de exemplo para requisito 2 com **termo destacado**."
+      ],
+      "quemTemDireito": [
+        "Texto de exemplo para o primeiro grupo.",
+        "Texto de exemplo para o segundo grupo."
+      ],
+      "carencia": "Texto de exemplo sobre a carência.",
+      "documentosEssenciais": [
+        "Texto de exemplo de documento essencial 1.",
+        "Texto de exemplo de documento essencial 2."
+      ],
+      "documentosComplementares": [
+        "Texto de exemplo de documento complementar 1.",
+        "Texto de exemplo de documento complementar 2."
+      ],
+      "alertas": [
+        "Texto de exemplo de alerta 1.",
+        "Texto de exemplo de alerta 2."
+      ],
+      "palavrasChave": [
+        "exemplo",
+        "atendimento",
+        "conferencia",
+        "checklist"
+      ],
+      "fonte": "Material de exemplo, seção 1.1",
+      "status": "rascunho",
+      "revisadoEm": "2026-11-28"
     },
     {
       "id": "cartao-exemplo-2",

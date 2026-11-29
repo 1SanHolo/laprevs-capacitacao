@@ -75,6 +75,11 @@ export async function getCartoesConsulta() {
   return cartoesCache;
 }
 
+export async function getCartaoConsultaById(cartaoId) {
+  const cartoes = await getCartoesConsulta();
+  return cartoes.find((c) => c.id === cartaoId) || null;
+}
+
 export async function getCasosSimulado() {
   if (casosCache) return casosCache;
   const data = await fetchJson('casos/index.json');

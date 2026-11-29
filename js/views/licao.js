@@ -38,7 +38,7 @@ function buildVideoSection(licao) {
     return el(
       'div',
       {
-        className: 'video-box',
+        className: 'video-placeholder-banner',
         role: 'region',
         'aria-label': 'Área do vídeo'
       },
@@ -211,13 +211,18 @@ function buildQuizSection(licao, onBestScoreUpdate) {
   const questions = getValidQuizQuestions(licao);
   if (questions.length === 0) return null;
 
+  const quizHeader = el('div', { className: 'quiz-header' }, [
+    el('h2', { id: 'mini-quiz-titulo', style: 'margin: 0;', textContent: 'Mini-quiz' })
+  ]);
   const bestScoreBadge = el('span', { className: 'badge badge-a-fazer' });
   const syncBestBadge = (best) => {
     if (best) {
       bestScoreBadge.textContent = `Melhor nota: ${best.score}/${best.total}`;
-      bestScoreBadge.hidden = false;
+      if (!bestScoreBadge.isConnected) {
+        quizHeader.appendChild(bestScoreBadge);
+      }
     } else {
-      bestScoreBadge.hidden = true;
+      bestScoreBadge.remove();
     }
   };
   syncBestBadge(getQuizBestScore(licao.id));
@@ -235,14 +240,7 @@ function buildQuizSection(licao, onBestScoreUpdate) {
       className: 'quiz-section stack-md',
       'aria-labelledby': 'mini-quiz-titulo'
     },
-    [
-      el('div', { className: 'quiz-header' }, [
-        el('h2', { id: 'mini-quiz-titulo', style: 'margin: 0;', textContent: 'Mini-quiz' }),
-        bestScoreBadge
-      ]),
-      body,
-      resultLiveRegion
-    ]
+    [quizHeader, body, resultLiveRegion]
   );
 
   let currentIndex = 0;
@@ -569,13 +567,16 @@ export async function renderLicao(params) {
   ]);
 
   const hasQuiz = getValidQuizQuestions(licao).length > 0;
+  const headerTopRow = el('div', { className: 'card-header-row' }, [headerBadges]);
   const headerQuizBadge = el('span', { className: 'badge badge-concluido' });
   const syncHeaderQuizBadge = (best) => {
     if (best && hasQuiz) {
       headerQuizBadge.textContent = `Quiz: ${best.score}/${best.total}`;
-      headerQuizBadge.hidden = false;
+      if (!headerQuizBadge.isConnected) {
+        headerTopRow.appendChild(headerQuizBadge);
+      }
     } else {
-      headerQuizBadge.hidden = true;
+      headerQuizBadge.remove();
     }
   };
   syncHeaderQuizBadge(getQuizBestScore(licao.id));
@@ -595,7 +596,7 @@ export async function renderLicao(params) {
   }
 
   const lessonHeader = el('header', { className: 'stack-md' }, [
-    el('div', { className: 'card-header-row' }, [headerBadges, headerQuizBadge]),
+    headerTopRow,
     el('h1', { style: 'margin-bottom: 0;', textContent: licao.titulo }),
     metaList.childNodes.length > 0 ? metaList : null
   ]);

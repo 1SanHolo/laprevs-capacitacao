@@ -126,6 +126,19 @@ export function createStatusBadge(status, label) {
   });
 }
 
+export function formatIsoDateBR(isoDate) {
+  if (typeof isoDate !== 'string' || !isoDate.trim()) return '';
+  const trimmed = isoDate.trim();
+  const dateOnlyMatch = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnlyMatch) {
+    const [, y, m, d] = dateOnlyMatch;
+    return `${d}/${m}/${y}`;
+  }
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return trimmed;
+  return new Intl.DateTimeFormat('pt-BR').format(parsed);
+}
+
 export function createProgressBarElement({ completed, total, percentage }, ariaLabel = 'Progresso') {
   return el('div', { className: 'progress-wrapper' }, [
     el('div', { className: 'progress-meta' }, [

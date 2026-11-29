@@ -283,7 +283,7 @@
   }
 
   .lesson-mobile-bar,
-  .lesson-sidebar-close {
+  .btn.lesson-sidebar-close {
     display: none;
   }
 
