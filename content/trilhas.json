@@ -1,0 +1,160 @@
+{
+  "trilhas": [
+    {
+      "id": "nucleo-comum",
+      "titulo": "Núcleo comum",
+      "descricao": "Trilha introdutória de exemplo para ambientação geral.",
+      "corVar": "--cor-trilha-nucleo-comum",
+      "modulos": [
+        {
+          "id": "modulo-1",
+          "titulo": "Módulo de exemplo 1",
+          "descricao": "Descrição de exemplo do módulo 1 do Núcleo comum.",
+          "licoes": [
+            {
+              "id": "nc-m1-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "5 min"
+            },
+            {
+              "id": "nc-m1-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "6 min"
+            },
+            {
+              "id": "nc-m1-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "7 min"
+            }
+          ]
+        },
+        {
+          "id": "modulo-2",
+          "titulo": "Módulo de exemplo 2",
+          "descricao": "Descrição de exemplo do módulo 2 do Núcleo comum.",
+          "licoes": [
+            {
+              "id": "nc-m2-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "5 min"
+            },
+            {
+              "id": "nc-m2-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "8 min"
+            },
+            {
+              "id": "nc-m2-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "6 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caminho-do-acordo",
+      "titulo": "Caminho do Acordo",
+      "descricao": "Trilha de exemplo voltada à organização do fluxo de atendimento.",
+      "corVar": "--cor-trilha-caminho-do-acordo",
+      "modulos": [
+        {
+          "id": "modulo-1",
+          "titulo": "Módulo de exemplo 1",
+          "descricao": "Descrição de exemplo do módulo 1 de Caminho do Acordo.",
+          "licoes": [
+            {
+              "id": "ca-m1-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "5 min"
+            },
+            {
+              "id": "ca-m1-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "7 min"
+            },
+            {
+              "id": "ca-m1-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "6 min"
+            }
+          ]
+        },
+        {
+          "id": "modulo-2",
+          "titulo": "Módulo de exemplo 2",
+          "descricao": "Descrição de exemplo do módulo 2 de Caminho do Acordo.",
+          "licoes": [
+            {
+              "id": "ca-m2-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "6 min"
+            },
+            {
+              "id": "ca-m2-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "5 min"
+            },
+            {
+              "id": "ca-m2-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "8 min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jefi-pop-rua",
+      "titulo": "JEFI / Pop Rua",
+      "descricao": "Trilha de exemplo para atuação nos atendimentos itinerantes.",
+      "corVar": "--cor-trilha-jefi-pop-rua",
+      "modulos": [
+        {
+          "id": "modulo-1",
+          "titulo": "Módulo de exemplo 1",
+          "descricao": "Descrição de exemplo do módulo 1 de JEFI / Pop Rua.",
+          "licoes": [
+            {
+              "id": "jp-m1-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "6 min"
+            },
+            {
+              "id": "jp-m1-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "5 min"
+            },
+            {
+              "id": "jp-m1-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "7 min"
+            }
+          ]
+        },
+        {
+          "id": "modulo-2",
+          "titulo": "Módulo de exemplo 2",
+          "descricao": "Descrição de exemplo do módulo 2 de JEFI / Pop Rua.",
+          "licoes": [
+            {
+              "id": "jp-m2-l1",
+              "titulo": "Lição de exemplo 1",
+              "duracao": "5 min"
+            },
+            {
+              "id": "jp-m2-l2",
+              "titulo": "Lição de exemplo 2",
+              "duracao": "7 min"
+            },
+            {
+              "id": "jp-m2-l3",
+              "titulo": "Lição de exemplo 3",
+              "duracao": "6 min"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

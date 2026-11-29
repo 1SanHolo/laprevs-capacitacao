@@ -1,0 +1,20 @@
+{
+  "id": "nc-m1-l2",
+  "trilhaId": "nucleo-comum",
+  "moduloId": "modulo-1",
+  "titulo": "Lição de exemplo 2",
+  "duracao": "6 min",
+  "video": {
+    "url": "",
+    "legenda": "Espaço reservado para o vídeo de \"Lição de exemplo 2\" (Núcleo comum — Módulo de exemplo 1)."
+  },
+  "resumo": [
+    "Texto de exemplo para o resumo da Lição de exemplo 2 no Módulo de exemplo 1 da trilha Núcleo comum.",
+    "Substitua este conteúdo no arquivo JSON correspondente antes da publicação definitiva."
+  ],
+  "pegadinhas": [
+    "Ponto de atenção de exemplo 1 da Lição de exemplo 2.",
+    "Ponto de atenção de exemplo 2 da Lição de exemplo 2."
+  ],
+  "transcricao": "Transcrição de exemplo da Lição de exemplo 2 (Núcleo comum, Módulo de exemplo 1).\n\nEste é apenas um texto ilustrativo para validar a área recolhível de transcrição em dispositivos móveis e computadores."
+}

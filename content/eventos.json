@@ -1,0 +1,20 @@
+{
+  "eventos": [
+    {
+      "id": "jaguapiru-2027",
+      "titulo": "Caminho do Acordo",
+      "local": "Aldeia Jaguapiru (Dourados/MS)",
+      "dataInicio": "2027-02-15",
+      "dataFim": "2027-02-18",
+      "projeto": "caminho-do-acordo"
+    },
+    {
+      "id": "pop-rua-dourados-2027",
+      "titulo": "Pop Rua Jud",
+      "local": "Dourados/MS",
+      "dataInicio": "2027-04-13",
+      "dataFim": "2027-04-16",
+      "projeto": "pop-rua"
+    }
+  ]
+}

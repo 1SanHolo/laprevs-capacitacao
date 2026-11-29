@@ -1,0 +1,60 @@
+{
+  "id": "ca-m1-l1",
+  "titulo": "Lição de exemplo 1",
+  "trilha": "caminho-do-acordo",
+  "modulo": "modulo-1",
+  "status": "revisado",
+  "revisadoEm": "2026-11-28",
+  "fonte": "Material de exemplo, seção 2.1",
+  "videoId": "",
+  "resumo": [
+    {
+      "tipo": "paragrafo",
+      "conteudo": "Texto de exemplo para a **Lição de exemplo 1** da trilha Caminho do Acordo."
+    },
+    {
+      "tipo": "lista",
+      "conteudo": [
+        "Texto de exemplo para o primeiro item da lista.",
+        "Texto de exemplo para o segundo item com **destaque em negrito**."
+      ]
+    }
+  ],
+  "pegadinhas": [
+    "Texto de exemplo para alerta de conferência 1.",
+    "Texto de exemplo para alerta de conferência 2."
+  ],
+  "transcricao": "Texto de exemplo para a transcrição da lição 1 da trilha Caminho do Acordo.\n\nParágrafo ilustrativo adicional para o leitor recolhível.",
+  "quiz": [
+    {
+      "enunciado": "Questão fictícia 1 (Caminho do Acordo): escolha a opção de exemplo.",
+      "opcoes": [
+        "Opção de exemplo A (correta)",
+        "Opção de exemplo B (incorreta)",
+        "Opção de exemplo C (incorreta)"
+      ],
+      "correta": 0,
+      "explicacao": "Texto de exemplo para a explicação da questão fictícia 1."
+    },
+    {
+      "enunciado": "Questão fictícia 2 (Caminho do Acordo): escolha a opção de exemplo.",
+      "opcoes": [
+        "Opção de exemplo A (incorreta)",
+        "Opção de exemplo B (correta)",
+        "Opção de exemplo C (incorreta)"
+      ],
+      "correta": 1,
+      "explicacao": "Texto de exemplo para a explicação da questão fictícia 2."
+    },
+    {
+      "enunciado": "Questão fictícia 3 (Caminho do Acordo): escolha a opção de exemplo.",
+      "opcoes": [
+        "Opção de exemplo A (incorreta)",
+        "Opção de exemplo B (incorreta)",
+        "Opção de exemplo C (correta)"
+      ],
+      "correta": 2,
+      "explicacao": "Texto de exemplo para a explicação da questão fictícia 3."
+    }
+  ]
+}

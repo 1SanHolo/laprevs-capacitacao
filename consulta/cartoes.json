@@ -1,0 +1,34 @@
+{
+  "cartoes": [
+    {
+      "id": "cartao-exemplo-1",
+      "categoria": "Categoria de exemplo A",
+      "titulo": "Cartão de consulta de exemplo 1",
+      "resumo": "Texto de exemplo para consulta rápida em atendimento.",
+      "itens": [
+        "Item de exemplo 1 para conferência rápida.",
+        "Item de exemplo 2 para conferência rápida."
+      ]
+    },
+    {
+      "id": "cartao-exemplo-2",
+      "categoria": "Categoria de exemplo B",
+      "titulo": "Cartão de consulta de exemplo 2",
+      "resumo": "Outro texto de exemplo para validar busca e filtros na página de consulta.",
+      "itens": [
+        "Ponto de verificação de exemplo A.",
+        "Ponto de verificação de exemplo B."
+      ]
+    },
+    {
+      "id": "cartao-exemplo-3",
+      "categoria": "Categoria de exemplo A",
+      "titulo": "Cartão de consulta de exemplo 3",
+      "resumo": "Modelo de cartão reutilizável definido em arquivo JSON.",
+      "itens": [
+        "Observação de exemplo 1.",
+        "Observação de exemplo 2."
+      ]
+    }
+  ]
+}

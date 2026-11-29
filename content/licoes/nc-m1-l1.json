@@ -1,0 +1,65 @@
+{
+  "id": "nc-m1-l1",
+  "titulo": "Lição de exemplo 1",
+  "trilha": "nucleo-comum",
+  "modulo": "modulo-1",
+  "status": "rascunho",
+  "revisadoEm": "2026-11-28",
+  "fonte": "Material de exemplo, seção 1.1",
+  "videoId": "",
+  "resumo": [
+    {
+      "tipo": "paragrafo",
+      "conteudo": "Texto de exemplo para o primeiro parágrafo da **Lição de exemplo 1** no Núcleo comum."
+    },
+    {
+      "tipo": "lista",
+      "conteudo": [
+        "Texto de exemplo em formato de lista (item 1).",
+        "Texto de exemplo com **termo destacado** em negrito (item 2).",
+        "Texto de exemplo para conferência do layout em rolagem única (item 3)."
+      ]
+    },
+    {
+      "tipo": "paragrafo",
+      "conteudo": "Texto de exemplo encerrando o resumo desta lição demonstrativa."
+    }
+  ],
+  "pegadinhas": [
+    "Texto de exemplo para o primeiro ponto de atenção.",
+    "Texto de exemplo para o segundo ponto de atenção com **ênfase simples**."
+  ],
+  "transcricao": "Texto de exemplo para a transcrição da lição 1 do Núcleo comum.\n\nSegundo parágrafo com **texto de exemplo** para validar a abertura da área recolhível.",
+  "quiz": [
+    {
+      "enunciado": "Questão fictícia 1: qual opção representa o texto de exemplo correto?",
+      "opcoes": [
+        "Opção fictícia A (incorreta)",
+        "Opção fictícia B (**correta**)",
+        "Opção fictícia C (incorreta)"
+      ],
+      "correta": 1,
+      "explicacao": "Texto de exemplo explicando por que a opção B é a correta nesta questão fictícia."
+    },
+    {
+      "enunciado": "Questão fictícia 2: selecione a alternativa de exemplo indicada.",
+      "opcoes": [
+        "Opção fictícia A (correta)",
+        "Opção fictícia B (incorreta)",
+        "Opção fictícia C (incorreta)"
+      ],
+      "correta": 0,
+      "explicacao": "Texto de exemplo explicando que a alternativa A corresponde ao item fictício esperado."
+    },
+    {
+      "enunciado": "Questão fictícia 3: marque o item demonstrativo para concluir o mini-quiz.",
+      "opcoes": [
+        "Opção fictícia A (incorreta)",
+        "Opção fictícia B (incorreta)",
+        "Opção fictícia C (correta)"
+      ],
+      "correta": 2,
+      "explicacao": "Texto de exemplo confirmando a escolha da opção C na última questão fictícia."
+    }
+  ]
+}

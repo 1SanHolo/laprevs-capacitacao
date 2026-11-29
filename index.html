@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Plataforma de capacitação da LAPREVS (UFMS) para alunos atuantes em Itinerantes da Justiça Federal."
+  />
+  <title>LAPREVS Capacitação</title>
+  <link rel="icon" type="image/png" href="assets/img/laprevs-logo.png" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Ir para o conteúdo principal</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#/">
+        <img
+          class="brand-logo"
+          src="assets/img/laprevs-logo.png"
+          alt="Logo da LAPREVS"
+          width="36"
+          height="36"
+        />
+        <span class="brand-text">
+          <span class="brand-name">LAPREVS</span>
+          <span class="brand-sub">UFMS · Itinerantes</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Menu principal">
+        <a class="desktop-nav-link" href="#/" data-nav-section="inicio">Início</a>
+        <a class="desktop-nav-link" href="#/trilhas" data-nav-section="trilhas">Trilhas</a>
+        <a class="desktop-nav-link" href="#/consulta" data-nav-section="consulta">Consulta</a>
+        <a class="desktop-nav-link" href="#/simulados" data-nav-section="simulados">Simulados</a>
+        <a class="desktop-nav-link" href="#/progresso" data-nav-section="progresso">Progresso</a>
+        <a class="desktop-nav-link" href="#/perfil" data-nav-section="perfil">Perfil</a>
+      </nav>
+
+      <a
+        class="mobile-profile-link"
+        href="#/perfil"
+        data-nav-section="perfil"
+        aria-label="Perfil"
+      >
+        Perfil
+      </a>
+    </div>
+  </header>
+
+  <main id="app" class="app-main" tabindex="-1">
+    <section class="card empty-state">
+      <p>Carregando plataforma da LAPREVS...</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-brand">LAPREVS</span> — Liga Acadêmica de Prática Jurídica em
+        Seguridade Social (UFMS)
+      </div>
+      <div>Capacitação para Itinerantes da Justiça Federal</div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navegação inferior">
+    <a class="bottom-nav-link" href="#/" data-nav-section="inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5" />
+        <path d="M5 9.5V21h14V9.5" />
+      </svg>
+      <span>Início</span>
+    </a>
+
+    <a class="bottom-nav-link" href="#/trilhas" data-nav-section="trilhas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Trilhas</span>
+    </a>
+
+    <a class="bottom-nav-link" href="#/consulta" data-nav-section="consulta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.35-4.35" />
+      </svg>
+      <span>Consulta</span>
+    </a>
+
+    <a class="bottom-nav-link" href="#/simulados" data-nav-section="simulados">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 11l3 3L22 4" />
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+      </svg>
+      <span>Simulados</span>
+    </a>
+
+    <a class="bottom-nav-link" href="#/progresso" data-nav-section="progresso">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 20V10" />
+        <path d="M12 20V4" />
+        <path d="M20 20v-6" />
+      </svg>
+      <span>Progresso</span>
+    </a>
+  </nav>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

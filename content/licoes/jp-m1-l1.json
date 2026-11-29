@@ -1,0 +1,60 @@
+{
+  "id": "jp-m1-l1",
+  "titulo": "Lição de exemplo 1",
+  "trilha": "jefi-pop-rua",
+  "modulo": "modulo-1",
+  "status": "revisado",
+  "revisadoEm": "2026-11-28",
+  "fonte": "Material de exemplo, seção 3.1",
+  "videoId": "",
+  "resumo": [
+    {
+      "tipo": "paragrafo",
+      "conteudo": "Texto de exemplo para a **Lição de exemplo 1** da trilha JEFI / Pop Rua."
+    },
+    {
+      "tipo": "lista",
+      "conteudo": [
+        "Texto de exemplo do item 1.",
+        "Texto de exemplo do item 2."
+      ]
+    }
+  ],
+  "pegadinhas": [
+    "Texto de exemplo de pegadinha 1.",
+    "Texto de exemplo de pegadinha 2."
+  ],
+  "transcricao": "Texto de exemplo para a transcrição da lição 1 da trilha JEFI / Pop Rua.\n\nSegundo parágrafo de exemplo.",
+  "quiz": [
+    {
+      "enunciado": "Questão fictícia 1 (JEFI / Pop Rua): marque a opção de exemplo correta.",
+      "opcoes": [
+        "Alternativa de exemplo A (incorreta)",
+        "Alternativa de exemplo B (correta)",
+        "Alternativa de exemplo C (incorreta)"
+      ],
+      "correta": 1,
+      "explicacao": "Texto de exemplo explicando a resposta da questão fictícia 1."
+    },
+    {
+      "enunciado": "Questão fictícia 2 (JEFI / Pop Rua): marque a opção de exemplo correta.",
+      "opcoes": [
+        "Alternativa de exemplo A (correta)",
+        "Alternativa de exemplo B (incorreta)",
+        "Alternativa de exemplo C (incorreta)"
+      ],
+      "correta": 0,
+      "explicacao": "Texto de exemplo explicando a resposta da questão fictícia 2."
+    },
+    {
+      "enunciado": "Questão fictícia 3 (JEFI / Pop Rua): marque a opção de exemplo correta.",
+      "opcoes": [
+        "Alternativa de exemplo A (incorreta)",
+        "Alternativa de exemplo B (incorreta)",
+        "Alternativa de exemplo C (correta)"
+      ],
+      "correta": 2,
+      "explicacao": "Texto de exemplo explicando a resposta da questão fictícia 3."
+    }
+  ]
+}
