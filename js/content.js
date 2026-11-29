@@ -6,6 +6,7 @@ let trilhasCache = null;
 const licoesCache = new Map();
 let cartoesCache = null;
 let casosCache = null;
+const casosDetailCache = new Map();
 let eventosCache = null;
 
 async function fetchJson(relativePath) {
@@ -85,6 +86,26 @@ export async function getCasosSimulado() {
   const data = await fetchJson('casos/index.json');
   casosCache = Array.isArray(data) ? data : (Array.isArray(data.casos) ? data.casos : []);
   return casosCache;
+}
+
+export async function getCasoSimuladoById(casoId) {
+  if (!casoId) return null;
+  if (casosDetailCache.has(casoId)) {
+    return casosDetailCache.get(casoId);
+  }
+  const index = await getCasosSimulado();
+  const meta = index.find((item) => item.id === casoId) || null;
+  if (!meta) return null;
+
+  const rawPath = typeof meta.arquivo === 'string' ? meta.arquivo.trim() : '';
+  const safePath =
+    rawPath && !rawPath.startsWith('/') && !rawPath.includes('..')
+      ? rawPath
+      : `casos/${encodeURIComponent(casoId)}.json`;
+
+  const data = await fetchJson(safePath);
+  casosDetailCache.set(casoId, data);
+  return data;
 }
 
 export async function getEventos() {

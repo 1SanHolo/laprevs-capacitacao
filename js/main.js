@@ -6,7 +6,7 @@ import { renderTrilha } from './views/trilha.js';
 import { renderModulo } from './views/modulo.js';
 import { renderLicao } from './views/licao.js';
 import { renderConsulta, renderConsultaDetalhe } from './views/consulta.js';
-import { renderSimulados } from './views/simulados.js';
+import { renderSimuladoExecucao, renderSimulados } from './views/simulados.js';
 import { renderProgresso } from './views/progresso.js';
 import { renderPerfil } from './views/perfil.js';
 
@@ -18,6 +18,7 @@ registerRoute('/licao/:id', renderLicao);
 registerRoute('/consulta', renderConsulta);
 registerRoute('/consulta/:id', renderConsultaDetalhe);
 registerRoute('/simulados', renderSimulados);
+registerRoute('/simulado/:id', renderSimuladoExecucao);
 registerRoute('/progresso', renderProgresso);
 registerRoute('/perfil', renderPerfil);
 

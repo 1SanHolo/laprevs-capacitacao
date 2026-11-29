@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "exemplo-01",
+    "titulo": "Caso de exemplo 1 — Análise documental fictícia",
+    "projeto": [
+      "caminho-do-acordo"
+    ],
+    "beneficio": "Benefício de exemplo",
+    "nivel": 1,
+    "exigePericia": false,
+    "status": "rascunho",
+    "arquivo": "casos/exemplo-01.json"
+  }
+]

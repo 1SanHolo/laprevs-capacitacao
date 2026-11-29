@@ -48,7 +48,7 @@ export function getNavSection(path) {
     return 'trilhas';
   }
   if (path.startsWith('/consulta')) return 'consulta';
-  if (path.startsWith('/simulados')) return 'simulados';
+  if (path.startsWith('/simulados') || path.startsWith('/simulado/')) return 'simulados';
   if (path.startsWith('/progresso')) return 'progresso';
   if (path.startsWith('/perfil')) return 'perfil';
   return '';

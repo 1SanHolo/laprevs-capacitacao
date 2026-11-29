@@ -8,6 +8,7 @@ const STORAGE_KEY = 'laprevs_capacitacao_progresso_v1';
 const PROFILE_KEY = 'laprevs_capacitacao_perfil_v1';
 const CONSULTA_CHECKLIST_KEY = 'laprevs_capacitacao_consulta_checklist_v1';
 const CONSULTA_FILTERS_KEY = 'laprevs_capacitacao_consulta_filtros_v1';
+const SIMULADOS_KEY = 'laprevs_capacitacao_simulados_v1';
 
 const VALID_PROJETOS = new Set(['caminho-do-acordo', 'jefi', 'pop-rua']);
 const VALID_EXPERIENCIAS = new Set(['nunca', 'ja-participei', 'veterano']);
@@ -23,6 +24,7 @@ let memoryFallback = {
 let profileMemoryFallback = null;
 let consultaChecklistMemoryFallback = {};
 let consultaFiltersMemoryFallback = null;
+let simuladosMemoryFallback = {};
 
 function normalizeQuizScores(rawScores) {
   if (!rawScores || typeof rawScores !== 'object' || Array.isArray(rawScores)) {
@@ -405,4 +407,101 @@ export function saveConsultaFilters({
     // Mantém fallback em memória se sessionStorage estiver indisponível
   }
   return normalized;
+}
+
+function normalizeSimuladoAttempt(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const casoId = typeof raw.casoId === 'string' && raw.casoId.trim() ? raw.casoId.trim() : null;
+  if (!casoId) return null;
+  const nota = Number.isFinite(raw.nota)
+    ? Math.max(0, Math.min(100, Math.round(raw.nota)))
+    : 0;
+  const data = typeof raw.data === 'string' && raw.data.trim() ? raw.data : new Date().toISOString();
+  const etapas = Array.isArray(raw.etapas)
+    ? raw.etapas.map((etapa, idx) => ({
+        etapaIndex: Number.isFinite(etapa?.etapaIndex) ? Math.trunc(etapa.etapaIndex) : idx,
+        tipo: typeof etapa?.tipo === 'string' ? etapa.tipo : '',
+        acertos: Number.isFinite(etapa?.acertos) ? Math.max(0, Math.trunc(etapa.acertos)) : 0,
+        total: Number.isFinite(etapa?.total) ? Math.max(0, Math.trunc(etapa.total)) : 0,
+        indevidas: Number.isFinite(etapa?.indevidas) ? Math.max(0, Math.trunc(etapa.indevidas)) : 0,
+        pontos: Number.isFinite(etapa?.pontos)
+          ? Math.max(0, Math.min(1, Number(etapa.pontos)))
+          : 0
+      }))
+    : [];
+  return { casoId, data, nota, etapas };
+}
+
+function normalizeSimuladosMap(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return {};
+  }
+  const normalized = {};
+  for (const [casoId, entry] of Object.entries(raw)) {
+    if (typeof casoId !== 'string' || !casoId.trim() || !entry || typeof entry !== 'object') {
+      continue;
+    }
+    const ultimaTentativa = normalizeSimuladoAttempt(entry.ultimaTentativa);
+    const melhorNota = Number.isFinite(entry.melhorNota)
+      ? Math.max(0, Math.min(100, Math.round(entry.melhorNota)))
+      : ultimaTentativa
+        ? ultimaTentativa.nota
+        : 0;
+    normalized[casoId] = {
+      melhorNota: ultimaTentativa ? Math.max(melhorNota, ultimaTentativa.nota) : melhorNota,
+      ultimaTentativa
+    };
+  }
+  return normalized;
+}
+
+function readRawSimulados() {
+  try {
+    const serialized = window.localStorage.getItem(SIMULADOS_KEY);
+    if (!serialized) {
+      return normalizeSimuladosMap(simuladosMemoryFallback);
+    }
+    return normalizeSimuladosMap(JSON.parse(serialized));
+  } catch (error) {
+    return normalizeSimuladosMap(simuladosMemoryFallback);
+  }
+}
+
+function writeRawSimulados(map) {
+  const normalized = normalizeSimuladosMap(map);
+  simuladosMemoryFallback = normalized;
+  try {
+    window.localStorage.setItem(SIMULADOS_KEY, JSON.stringify(normalized));
+  } catch (error) {
+    // Mantém fallback em memória se localStorage falhar
+  }
+  return normalized;
+}
+
+export function getSimuladoProgress(casoId) {
+  if (!casoId) return null;
+  const all = readRawSimulados();
+  return all[casoId] || null;
+}
+
+export function getAllSimuladoProgress() {
+  return readRawSimulados();
+}
+
+export function saveSimuladoAttempt(attempt) {
+  const cleanAttempt = normalizeSimuladoAttempt(attempt);
+  if (!cleanAttempt) return null;
+  const all = readRawSimulados();
+  const prev = all[cleanAttempt.casoId];
+  const melhorNota = prev
+    ? Math.max(prev.melhorNota, cleanAttempt.nota)
+    : cleanAttempt.nota;
+  const updated = writeRawSimulados({
+    ...all,
+    [cleanAttempt.casoId]: {
+      melhorNota,
+      ultimaTentativa: cleanAttempt
+    }
+  });
+  return updated[cleanAttempt.casoId];
 }

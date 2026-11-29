@@ -188,6 +188,13 @@
   align-items: start;
 }
 
+.simulado-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
 .lesson-mobile-bar {
   display: flex;
   align-items: center;
@@ -289,6 +296,16 @@
 
   .lesson-sidebar {
     display: block;
+    position: sticky;
+    top: calc(var(--altura-cabecalho) + 1.5rem);
+  }
+
+  .simulado-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 1.5rem;
+  }
+
+  .simulado-consulta-panel {
     position: sticky;
     top: calc(var(--altura-cabecalho) + 1.5rem);
   }

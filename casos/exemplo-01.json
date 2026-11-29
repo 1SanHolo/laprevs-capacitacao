@@ -1,0 +1,137 @@
+{
+  "id": "exemplo-01",
+  "titulo": "Caso de exemplo 1 — Análise documental fictícia",
+  "projeto": [
+    "caminho-do-acordo"
+  ],
+  "beneficio": "Benefício de exemplo",
+  "nivel": 1,
+  "exigePericia": false,
+  "status": "rascunho",
+  "revisadoEm": "2026-11-28",
+  "fonte": "Material de exemplo, seção 1.1",
+  "aviso": "Caso fictício de exemplo para testar a plataforma. Não use como gabarito.",
+  "relato": "Pessoa Exemplo informa que seu nome é Pessoa Exemplo, CPF 000.000.000-00, nascida em 01/01/1980, residente no Município Exemplo, e apresenta documentação fictícia para conferência inicial.",
+  "documentos": [
+    {
+      "id": "doc-1",
+      "tipo": "Cadastro fictício",
+      "titulo": "Ficha de dados fictícios",
+      "campos": [
+        {
+          "id": "campo-nome",
+          "rotulo": "Nome",
+          "valor": "Pessoa Exemplo Secundária"
+        },
+        {
+          "id": "campo-cpf",
+          "rotulo": "CPF",
+          "valor": "000.000.000-00"
+        },
+        {
+          "id": "campo-nascimento",
+          "rotulo": "Data de nascimento",
+          "valor": "02/02/1990"
+        },
+        {
+          "id": "campo-municipio",
+          "rotulo": "Município",
+          "valor": "Município Exemplo"
+        },
+        {
+          "id": "campo-codigo",
+          "rotulo": "Código de registro fictício",
+          "valor": "EX-0001"
+        },
+        {
+          "id": "campo-assinatura",
+          "rotulo": "Assinatura",
+          "valor": "Assinatura fictícia conferida"
+        }
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "tipo": "cacaErros",
+      "documentoId": "doc-1",
+      "instrucao": "Compare os 6 campos do documento fictício com o relato de Pessoa Exemplo e toque nos campos que apresentam divergência.",
+      "semErros": false,
+      "erros": [
+        {
+          "campoId": "campo-nome",
+          "explicacao": "Nome diferente do que consta no relato de Pessoa Exemplo."
+        },
+        {
+          "campoId": "campo-nascimento",
+          "explicacao": "Data de nascimento diferente da que consta no relato (01/01/1980)."
+        }
+      ],
+      "referencia": {
+        "tipo": "licao",
+        "id": "ca-m1-l1"
+      }
+    },
+    {
+      "tipo": "montarPasta",
+      "instrucao": "Marque os 3 documentos de exemplo que devem entrar na pasta fictícia de conferência.",
+      "itens": [
+        {
+          "id": "item-1",
+          "rotulo": "Documento de exemplo 1 (essencial)",
+          "correto": true,
+          "explicacao": "Texto de exemplo indicando que o item 1 integra a pasta fictícia."
+        },
+        {
+          "id": "item-2",
+          "rotulo": "Documento de exemplo 2 (essencial)",
+          "correto": true,
+          "explicacao": "Texto de exemplo indicando que o item 2 integra a pasta fictícia."
+        },
+        {
+          "id": "item-3",
+          "rotulo": "Rascunho de exemplo sem relação com o caso",
+          "correto": false,
+          "explicacao": "Texto de exemplo explicando que este item não pertence à pasta."
+        },
+        {
+          "id": "item-4",
+          "rotulo": "Documento de exemplo 3 (complementar)",
+          "correto": true,
+          "explicacao": "Texto de exemplo indicando que o item 4 integra a pasta fictícia."
+        },
+        {
+          "id": "item-5",
+          "rotulo": "Comprovante de exemplo duplicado",
+          "correto": false,
+          "explicacao": "Texto de exemplo explicando por que este item duplicado não precisa entrar."
+        },
+        {
+          "id": "item-6",
+          "rotulo": "Anotação de exemplo descartável",
+          "correto": false,
+          "explicacao": "Texto de exemplo explicando por que este item não deve ser incluído."
+        }
+      ],
+      "referencia": {
+        "tipo": "consulta",
+        "id": "cartao-exemplo-1"
+      }
+    },
+    {
+      "tipo": "multipla",
+      "enunciado": "Questão fictícia de exemplo: qual alternativa descreve a conferência esperada neste simulado?",
+      "opcoes": [
+        "Alternativa de exemplo A (incorreta)",
+        "Alternativa de exemplo B (**correta**)",
+        "Alternativa de exemplo C (incorreta)"
+      ],
+      "correta": 1,
+      "explicacao": "Texto de exemplo explicando por que a alternativa B é a resposta esperada.",
+      "referencia": {
+        "tipo": "licao",
+        "id": "nc-m1-l1"
+      }
+    }
+  ]
+}

@@ -122,37 +122,117 @@ Os eventos exibidos na página inicial ficam em `content/eventos.json`:
 
 ## Como adicionar um caso de simulado
 
-A pasta `casos/` inicia vazia (apenas com `casos/index.json` contendo `[]`).
+Os casos ficam em `casos/<id>.json` e são listados em `casos/index.json`. Cada arquivo de caso é carregado apenas quando o usuário abre `#/simulado/<id>`.
 
-### Passo 1: Criar ou preparar o arquivo do caso
+> **Regras obrigatórias de conteúdo e privacidade:**
+> - Utilize **sempre dados fictícios** (ex.: `"Pessoa Exemplo"`, CPF `"000.000.000-00"`). Nunca use dados de pessoas reais.
+> - **Nunca utilize documentos de assistidos reais**, nem mesmo digitalizados ou tarjados.
+> - **Nunca imite brasões, logotipos, cabeçalhos ou layouts de órgãos oficiais** — os documentos são renderizados automaticamente em cartões genéricos de rótulo/valor a partir do JSON.
 
-Crie um arquivo JSON dentro de `casos/`, por exemplo `casos/caso-01.json`, com dados fictícios:
+### Modelo completo do caso (`casos/<id>.json`)
+
+- `id`: identificador único do caso (coincide com o nome do arquivo e com `casos/index.json`).
+- `titulo`: título exibido na biblioteca e na execução.
+- `projeto`: array com um ou mais projetos (`"caminho-do-acordo"`, `"jefi"`, `"pop-rua"`).
+- `beneficio`: nome curto do benefício (ex.: `"Benefício de exemplo"`).
+- `nivel`: número de `1` a `3`.
+- `exigePericia`: `true` ou `false`.
+- `status`: `"rascunho"` (exibe o selo **Em revisão**) ou `"revisado"`.
+- `revisadoEm`: data da última revisão em formato ISO (`"AAAA-MM-DD"`).
+- `fonte`: referência curta do caso.
+- `aviso`: texto opcional exibido em destaque no topo do simulado.
+- `relato`: texto curto com o relato fictício do atendimento.
+- `documentos`: lista de documentos fictícios no formato `{ "id", "tipo", "titulo", "campos": [{ "id", "rotulo", "valor" }] }`.
+- `etapas`: lista ordenada de etapas com `tipo` igual a:
+  - `"cacaErros"`: `{ "tipo": "cacaErros", "documentoId": "...", "instrucao": "...", "semErros": false, "erros": [{ "campoId": "...", "explicacao": "..." }], "referencia": { "tipo": "licao" | "consulta", "id": "..." } }`
+  - `"montarPasta"`: `{ "tipo": "montarPasta", "instrucao": "...", "itens": [{ "id": "...", "rotulo": "...", "correto": true, "explicacao": "..." }], "referencia": { ... } }`
+  - `"multipla"`: `{ "tipo": "multipla", "enunciado": "...", "opcoes": ["...", "..."], "correta": 0, "explicacao": "...", "referencia": { ... } }`
+  - O campo `referencia` é opcional em qualquer etapa e gera o link **Revisar o conteúdo**.
+
+### Passo 1: Criar o arquivo do caso (exemplo copiável)
+
+Crie `casos/exemplo-02.json`:
 
 ```json
 {
-  "id": "caso-01",
-  "titulo": "Caso de exemplo 1",
-  "trilhaId": "nucleo-comum",
-  "descricao": "Descrição resumida do caso fictício para prática."
+  "id": "exemplo-02",
+  "titulo": "Caso de exemplo 2",
+  "projeto": ["caminho-do-acordo"],
+  "beneficio": "Benefício de exemplo",
+  "nivel": 1,
+  "exigePericia": false,
+  "status": "rascunho",
+  "revisadoEm": "2026-11-28",
+  "fonte": "Material de exemplo, seção 1.1",
+  "aviso": "Caso fictício de exemplo para testar a plataforma. Não use como gabarito.",
+  "relato": "Pessoa Exemplo informa nome Pessoa Exemplo e data de nascimento 01/01/1980.",
+  "documentos": [
+    {
+      "id": "doc-1",
+      "tipo": "Cadastro fictício",
+      "titulo": "Ficha fictícia",
+      "campos": [
+        { "id": "nome", "rotulo": "Nome", "valor": "Pessoa Exemplo" },
+        { "id": "cpf", "rotulo": "CPF", "valor": "000.000.000-00" },
+        { "id": "nascimento", "rotulo": "Data de nascimento", "valor": "02/02/1990" }
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "tipo": "cacaErros",
+      "documentoId": "doc-1",
+      "instrucao": "Toque no campo com divergência em relação ao relato.",
+      "semErros": false,
+      "erros": [
+        {
+          "campoId": "nascimento",
+          "explicacao": "Data de nascimento diferente da informada no relato (01/01/1980)."
+        }
+      ],
+      "referencia": { "tipo": "licao", "id": "ca-m1-l1" }
+    },
+    {
+      "tipo": "montarPasta",
+      "instrucao": "Selecione os itens corretos para a pasta fictícia.",
+      "itens": [
+        { "id": "i1", "rotulo": "Item correto 1", "correto": true, "explicacao": "Texto de exemplo." },
+        { "id": "i2", "rotulo": "Item incorreto 1", "correto": false, "explicacao": "Texto de exemplo." }
+      ],
+      "referencia": { "tipo": "consulta", "id": "cartao-exemplo-1" }
+    },
+    {
+      "tipo": "multipla",
+      "enunciado": "Pergunta fictícia de exemplo?",
+      "opcoes": ["Opção A", "Opção B", "Opção C"],
+      "correta": 1,
+      "explicacao": "Explicação curta de exemplo.",
+      "referencia": { "tipo": "licao", "id": "nc-m1-l1" }
+    }
+  ]
 }
 ```
 
 ### Passo 2: Registrar o caso em `casos/index.json`
 
-Adicione o resumo do caso ao array em `casos/index.json`:
+Adicione os metadados do caso ao array em `casos/index.json`:
 
 ```json
 [
   {
-    "id": "caso-01",
-    "titulo": "Caso de exemplo 1",
-    "descricao": "Descrição resumida do caso fictício para prática.",
-    "arquivo": "casos/caso-01.json"
+    "id": "exemplo-02",
+    "titulo": "Caso de exemplo 2",
+    "projeto": ["caminho-do-acordo"],
+    "beneficio": "Benefício de exemplo",
+    "nivel": 1,
+    "exigePericia": false,
+    "status": "rascunho",
+    "arquivo": "casos/exemplo-02.json"
   }
 ]
 ```
 
-Ao abrir `#/simulados`, a plataforma lerá `casos/index.json` automaticamente e exibirá o caso listado.
+Ao abrir `#/simulados`, a plataforma lerá `casos/index.json` automaticamente e exibirá o caso na biblioteca. Ao clicar nele, abrirá `#/simulado/<id>` carregando apenas o JSON correspondente.
 
 ---
 
