@@ -1,5 +1,10 @@
 import { bindProfileForm, renderProfileFields } from '../components/profileForm.js';
 import { getTrilhas } from '../content.js';
+import {
+  formatOfflineStatusText,
+  getOfflineState,
+  subscribeOfflineState
+} from '../offline.js';
 import { getOverallProgress } from '../progress.js';
 import {
   clearProgress,
@@ -72,6 +77,29 @@ export async function renderPerfil() {
           </div>
         </section>
 
+        <section class="card stack-md" aria-labelledby="perfil-offline-titulo">
+          <h2 id="perfil-offline-titulo">Uso offline</h2>
+          <p style="margin-bottom: 0;">
+            <strong>Estado:</strong>
+            <span id="perfil-offline-status" aria-live="polite">${escapeHtml(
+              formatOfflineStatusText(getOfflineState())
+            )}</span>
+          </p>
+          <ul style="margin-bottom: 0;">
+            <li>
+              <strong>Android (Chrome):</strong> menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.
+            </li>
+            <li>
+              <strong>iPhone (Safari):</strong> Compartilhar → Adicionar à Tela de Início.
+            </li>
+          </ul>
+          <div class="pegadinhas-box" role="note">
+            <p style="margin-bottom: 0;">
+              No iPhone, instale na tela inicial: o navegador pode apagar os dados do site depois de cerca de 7 dias sem uso.
+            </p>
+          </div>
+        </section>
+
         <section class="card stack-md" aria-labelledby="perfil-acoes-titulo">
           <h2 id="perfil-acoes-titulo">Gerenciar progresso</h2>
           <p class="muted">
@@ -100,6 +128,17 @@ export async function renderPerfil() {
           }
         }
       });
+
+      const offlineStatusEl = root.querySelector('#perfil-offline-status');
+      if (offlineStatusEl) {
+        const unsubscribe = subscribeOfflineState((nextState) => {
+          if (!offlineStatusEl.isConnected) {
+            unsubscribe();
+            return;
+          }
+          offlineStatusEl.textContent = formatOfflineStatusText(nextState);
+        });
+      }
 
       const resetBtn = root.querySelector('#reset-progress-btn');
       const feedbackEl = root.querySelector('#reset-feedback');

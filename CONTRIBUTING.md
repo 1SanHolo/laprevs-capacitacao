@@ -298,3 +298,26 @@ Somente `id` e `titulo` são obrigatórios; todos os demais campos são opcionai
   "revisadoEm": "2026-11-28"
 }
 ```
+
+---
+
+## Modo offline (PWA) e atualização do `precache.json`
+
+A plataforma funciona como um aplicativo instalável (PWA) que opera 100% offline após a primeira visita com internet. O `service-worker.js` consulta `precache.json` na instalação para armazenar em cache as páginas, scripts, estilos e JSONs de conteúdo (estratégia **rede primeiro** com tempo limite de 3 segundos e fallback para o cache). Os dados do aluno ficam salvos no navegador e não dependem de servidor.
+
+### Passo obrigatório antes de todo commit
+
+Sempre que você criar, editar ou remover qualquer arquivo de conteúdo (`content/`, `consulta/`, `casos/`) ou de interface (`index.html`, `assets/`, `js/`, `manifest.webmanifest`), **execute `tools/atualizar-offline.bat` antes de fazer o commit** (ou rode `python tools/gerar_precache.py` no terminal).
+
+O script recalcula automaticamente o campo `"versao"` (hash SHA-1 curto) e a lista `"arquivos"` em `precache.json`, garantindo que o navegador dos alunos baixe as novidades assim que houver conexão.
+
+### Como testar o modo offline no navegador
+
+1. Suba o servidor local (`python -m http.server 8000`) e abra `http://localhost:8000/`.
+2. Abra o **DevTools** (`F12`) → aba **Application** → **Service Workers** e confirme que `service-worker.js` está ativo (`activated and is running`).
+3. Marque a caixa **Offline** no painel de **Service Workers** (ou na aba **Network**).
+4. Recarregue a página e navegue entre trilhas, lições, consulta rápida e simulados; a faixa discreta de aviso offline aparecerá no topo.
+
+### Como limpar o cache e dados locais
+
+Para testar a instalação inicial do zero ou limpar o cache antigo durante o desenvolvimento, abra **DevTools** → **Application** → **Storage** e clique em **Clear site data**.

@@ -86,6 +86,22 @@
   border-color: var(--cor-primaria);
 }
 
+/* Faixa discreta de modo offline */
+.offline-banner {
+  margin-top: var(--altura-cabecalho);
+  padding: 0.55rem 1rem;
+  background-color: var(--cor-alerta-fundo);
+  border-bottom: 1px solid #f59e0b;
+  color: var(--cor-alerta-texto);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.offline-banner[hidden] {
+  display: none;
+}
+
 /* Conteúdo principal */
 .app-main {
   flex: 1;
@@ -93,6 +109,10 @@
   max-width: var(--largura-maxima);
   margin: 0 auto;
   padding: calc(var(--altura-cabecalho) + 1.25rem) 1rem calc(var(--altura-barra-inferior) + 2rem);
+}
+
+.offline-banner:not([hidden]) + .app-main {
+  padding-top: 1.25rem;
 }
 
 .app-main:focus {
@@ -119,6 +139,17 @@
 .footer-brand {
   font-weight: 700;
   color: var(--cor-primaria);
+}
+
+.footer-version {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.footer-version[hidden] {
+  display: none;
 }
 
 /* Barra inferior fixa no celular (exatamente 5 itens) */
@@ -266,6 +297,10 @@
 
   .app-main {
     padding: calc(var(--altura-cabecalho) + 2rem) 1.5rem 3rem;
+  }
+
+  .offline-banner:not([hidden]) + .app-main {
+    padding-top: 2rem;
   }
 
   .app-footer {

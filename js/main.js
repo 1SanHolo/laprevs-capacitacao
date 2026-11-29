@@ -1,3 +1,4 @@
+import { initOffline } from './offline.js';
 import { getNavSection, registerRoute, startRouter } from './router.js';
 import { renderErrorState } from './ui.js';
 import { renderHome } from './views/home.js';
@@ -38,6 +39,8 @@ function updateActiveNavLinks(currentPath) {
 }
 
 let navigationToken = 0;
+
+initOffline();
 
 startRouter(async (path, matched) => {
   const currentToken = ++navigationToken;

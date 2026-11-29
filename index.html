@@ -7,8 +7,12 @@
     name="description"
     content="Plataforma de capacitação da LAPREVS (UFMS) para alunos atuantes em Itinerantes da Justiça Federal."
   />
+  <meta name="theme-color" content="#16324f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>LAPREVS Capacitação</title>
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="assets/img/laprevs-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/layout.css" />
@@ -53,6 +57,8 @@
     </div>
   </header>
 
+  <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden></div>
+
   <main id="app" class="app-main" tabindex="-1">
     <section class="card empty-state">
       <p>Carregando plataforma da LAPREVS...</p>
@@ -65,7 +71,10 @@
         <span class="footer-brand">LAPREVS</span> — Liga Acadêmica de Prática Jurídica em
         Seguridade Social (UFMS)
       </div>
-      <div>Capacitação para Itinerantes da Justiça Federal</div>
+      <div>
+        <span>Capacitação para Itinerantes da Justiça Federal</span>
+        <span id="app-version" class="footer-version" hidden></span>
+      </div>
     </div>
   </footer>
 
