@@ -85,10 +85,9 @@ function buildVideoSection(licao) {
 
   playBtn.addEventListener('click', () => {
     const iframe = el('iframe', {
-      src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`,
+      src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`,
       title: `Vídeo: ${licao.titulo}`,
-      allow:
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+      allow: 'autoplay; encrypted-media; fullscreen',
       allowfullscreen: true
     });
     box.replaceChildren(iframe);
@@ -105,22 +104,28 @@ function buildResumoSection(resumo) {
     el('h2', { id: 'resumo-titulo', textContent: 'Resumo' })
   ]);
 
+  let hasContent = false;
+
   for (const bloco of resumo) {
     if (typeof bloco === 'string') {
+      if (!bloco.trim()) continue;
       const p = el('p');
       appendFormattedText(p, bloco);
       section.appendChild(p);
+      hasContent = true;
       continue;
     }
 
     if (!bloco || typeof bloco !== 'object') continue;
 
     if (bloco.tipo === 'lista') {
-      const itens = Array.isArray(bloco.conteudo)
+      const rawItens = Array.isArray(bloco.conteudo)
         ? bloco.conteudo
         : typeof bloco.conteudo === 'string'
           ? [bloco.conteudo]
           : [];
+      const itens = rawItens.filter((item) => String(item ?? '').trim() !== '');
+      if (itens.length === 0) continue;
       const ul = el('ul');
       for (const item of itens) {
         const li = el('li');
@@ -128,21 +133,28 @@ function buildResumoSection(resumo) {
         ul.appendChild(li);
       }
       section.appendChild(ul);
+      hasContent = true;
     } else {
+      const text = String(bloco.conteudo ?? '');
+      if (!text.trim()) continue;
       const p = el('p');
-      appendFormattedText(p, bloco.conteudo ?? '');
+      appendFormattedText(p, text);
       section.appendChild(p);
+      hasContent = true;
     }
   }
 
-  return section;
+  return hasContent ? section : null;
 }
 
 function buildPegadinhasSection(pegadinhas) {
   if (!Array.isArray(pegadinhas) || pegadinhas.length === 0) return null;
 
+  const itens = pegadinhas.filter((item) => String(item ?? '').trim() !== '');
+  if (itens.length === 0) return null;
+
   const ul = el('ul', { style: 'margin-bottom: 0;' });
-  for (const item of pegadinhas) {
+  for (const item of itens) {
     const li = el('li');
     appendFormattedText(li, item);
     ul.appendChild(li);
@@ -183,8 +195,20 @@ function buildTranscricaoSection(transcricao) {
   ]);
 }
 
+function getValidQuizQuestions(licao) {
+  if (!Array.isArray(licao?.quiz)) return [];
+  return licao.quiz.filter(
+    (q) =>
+      q &&
+      typeof q.enunciado === 'string' &&
+      q.enunciado.trim() !== '' &&
+      Array.isArray(q.opcoes) &&
+      q.opcoes.length > 0
+  );
+}
+
 function buildQuizSection(licao, onBestScoreUpdate) {
-  const questions = Array.isArray(licao.quiz) ? licao.quiz : [];
+  const questions = getValidQuizQuestions(licao);
   if (questions.length === 0) return null;
 
   const bestScoreBadge = el('span', { className: 'badge badge-a-fazer' });
@@ -199,6 +223,12 @@ function buildQuizSection(licao, onBestScoreUpdate) {
   syncBestBadge(getQuizBestScore(licao.id));
 
   const body = el('div', { className: 'stack-md' });
+  const resultLiveRegion = el('div', {
+    className: 'sr-only',
+    role: 'status',
+    'aria-live': 'polite'
+  });
+
   const section = el(
     'section',
     {
@@ -210,7 +240,8 @@ function buildQuizSection(licao, onBestScoreUpdate) {
         el('h2', { id: 'mini-quiz-titulo', style: 'margin: 0;', textContent: 'Mini-quiz' }),
         bestScoreBadge
       ]),
-      body
+      body,
+      resultLiveRegion
     ]
   );
 
@@ -225,18 +256,20 @@ function buildQuizSection(licao, onBestScoreUpdate) {
       onBestScoreUpdate(savedBest);
     }
 
+    const resultText = `Resultado: você acertou ${score} de ${total} questões.`;
+    const resultHeading = el('p', {
+      className: 'quiz-question-text',
+      tabindex: '-1',
+      textContent: resultText
+    });
+
     const resultBox = el(
       'div',
       {
-        className: 'stack-md',
-        role: 'status',
-        'aria-live': 'polite'
+        className: 'stack-md'
       },
       [
-        el('p', {
-          className: 'quiz-question-text',
-          textContent: `Resultado: você acertou ${score} de ${total} questões.`
-        }),
+        resultHeading,
         savedBest
           ? el('p', {
               className: 'muted',
@@ -252,7 +285,7 @@ function buildQuizSection(licao, onBestScoreUpdate) {
             onClick: () => {
               currentIndex = 0;
               score = 0;
-              renderQuestion();
+              renderQuestion(true);
             }
           })
         ])
@@ -260,9 +293,12 @@ function buildQuizSection(licao, onBestScoreUpdate) {
     );
 
     body.replaceChildren(resultBox);
+    resultLiveRegion.textContent = resultText;
+    resultHeading.focus({ preventScroll: true });
   };
 
-  const renderQuestion = () => {
+  const renderQuestion = (shouldFocus = false) => {
+    resultLiveRegion.textContent = '';
     const q = questions[currentIndex];
     const total = questions.length;
     const opcoes = Array.isArray(q.opcoes) ? q.opcoes : [];
@@ -271,6 +307,7 @@ function buildQuizSection(licao, onBestScoreUpdate) {
     const counter = el('p', {
       className: 'quiz-progress-text',
       style: 'margin: 0;',
+      tabindex: '-1',
       textContent: `Questão ${currentIndex + 1} de ${total}`
     });
 
@@ -307,6 +344,24 @@ function buildQuizSection(licao, onBestScoreUpdate) {
         },
         [labelSpan, statusTag]
       );
+
+      btn.addEventListener('keydown', (event) => {
+        if (answered) return;
+        let targetIndex = -1;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          targetIndex = (optIndex + 1) % optionButtons.length;
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          targetIndex = (optIndex - 1 + optionButtons.length) % optionButtons.length;
+        } else if (event.key === 'Home') {
+          targetIndex = 0;
+        } else if (event.key === 'End') {
+          targetIndex = optionButtons.length - 1;
+        }
+        if (targetIndex !== -1) {
+          event.preventDefault();
+          optionButtons[targetIndex].focus();
+        }
+      });
 
       btn.addEventListener('click', () => {
         if (answered) return;
@@ -352,7 +407,7 @@ function buildQuizSection(licao, onBestScoreUpdate) {
               renderResult();
             } else {
               currentIndex += 1;
-              renderQuestion();
+              renderQuestion(true);
             }
           }
         });
@@ -364,9 +419,12 @@ function buildQuizSection(licao, onBestScoreUpdate) {
     });
 
     body.replaceChildren(counter, enunciado, optionsWrap, feedbackRegion, nextActionWrap);
+    if (shouldFocus) {
+      counter.focus({ preventScroll: true });
+    }
   };
 
-  renderQuestion();
+  renderQuestion(false);
   return section;
 }
 
@@ -510,9 +568,10 @@ export async function renderLicao(params) {
       : null
   ]);
 
+  const hasQuiz = getValidQuizQuestions(licao).length > 0;
   const headerQuizBadge = el('span', { className: 'badge badge-concluido' });
   const syncHeaderQuizBadge = (best) => {
-    if (best && Array.isArray(licao.quiz) && licao.quiz.length > 0) {
+    if (best && hasQuiz) {
       headerQuizBadge.textContent = `Quiz: ${best.score}/${best.total}`;
       headerQuizBadge.hidden = false;
     } else {

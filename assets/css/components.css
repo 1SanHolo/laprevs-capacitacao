@@ -616,6 +616,10 @@
   background-color: var(--cor-primaria-escura);
 }
 
+.video-thumb-btn:focus-visible {
+  outline-offset: -4px;
+}
+
 /* Mini-quiz */
 .quiz-section {
   border: 1px solid var(--cor-borda);
