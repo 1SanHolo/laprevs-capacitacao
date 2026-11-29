@@ -78,7 +78,7 @@
         "Segurado(a) que adotar ou obtiver guarda judicial para fins de adoção de criança.",
         "Cônjuge ou companheiro(a) segurado(a) sobrevivente, em caso de falecimento da titular (salvo óbito do filho ou abandono)."
       ],
-      "carencia": "Independe de carência (STF, ADIs 2110 e 2111, julgadas em 21/03/2024). Para a segurada especial, continua necessário comprovar o exercício de atividade rural, ainda que de forma descontínua, antes do evento. CONFERIR: o período mínimo exigido. A Lei 8.213/1991 (art. 39, parágrafo único) fala em 12 meses imediatamente anteriores; o Decreto 3.048/1999 (art. 93, § 2º) fala em 10 meses; e há decisões que, após as ADIs, aplicam critério mais brando. Confirmar a orientação adotada no acordo.",
+      "carencia": "Independe de carência (STF, ADIs 2110 e 2111, julgadas em 21/03/2024). Para a segurada especial, continua necessário comprovar o exercício de atividade rural, ainda que de forma descontínua, antes do evento.",
       "preencherNoNomeDe": "Da mãe (ou do(a) adotante/guardião(ã) ou cônjuge/companheiro(a) sobrevivente, conforme o caso).",
       "documentosEssenciais": [
         "Documento de identificação com foto e CPF.",
