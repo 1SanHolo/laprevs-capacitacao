@@ -3,38 +3,44 @@
     {
       "id": "aposentadoria-idade-rural-indigena",
       "titulo": "Aposentadoria por idade rural / indígena",
-      "resumo": "Segurado especial (trabalhador rural, pescador artesanal, extrativista ou indígena) com idade reduzida e 15 anos de atividade.",
+      "resumo": "Segurado especial (trabalhador rural, pescador artesanal, extrativista ou indígena em economia familiar) com idade reduzida e 180 meses (15 anos) de atividade.",
       "projeto": [
         "caminho-do-acordo"
       ],
       "categoria": "beneficio",
       "requisitos": [
         "Idade mínima: homem 60 anos; mulher 55 anos.",
-        "15 anos de atividade rural ou indígena, mesmo que descontínua."
+        "Comprovar 180 meses (15 anos) de efetivo exercício de atividade rural, extrativista ou indígena em regime de economia familiar no período imediatamente anterior ao requerimento, ainda que de forma descontínua. É possível reconhecer tempo anterior ao documento mais antigo se houver prova testemunhal convincente (Súmula 577 do STJ)."
       ],
       "quemTemDireito": [
         "Trabalhadores rurais.",
         "Pescadores artesanais.",
         "Extrativistas.",
-        "Indígenas."
+        "Indígenas que exerçam atividade rural ou extrativista em regime de economia familiar."
       ],
-      "carencia": "180 meses (15 anos) de efetiva atividade.",
-      "preencherNoNomeDe": "Do próprio segurado. CONFERIR: o manual deixa em branco a seção \"Como preencher a inicial\" deste benefício.",
+      "carencia": "180 meses (15 anos) de efetivo exercício de atividade rural.",
+      "preencherNoNomeDe": "Do próprio segurado.",
       "documentosEssenciais": [
         "Documento de identificação com foto e CPF.",
-        "Certidão de Exercício de Atividade Rural (CEAR).",
-        "Extrato do CNIS.",
-        "Comprovante de residência."
+        "Registro Administrativo de Nascimento Indígena (RANI) ou certidão emitida pela FUNAI (quando indígena, para identificação e comprovação da condição indígena).",
+        "Certidão de Exercício de Atividade Rural (CEAR) ou declaração/certidão da FUNAI sobre a atividade exercida na aldeia ou comunidade.",
+        "Extrato do CNIS (a ausência de contribuições no CNIS é normal para o segurado especial em regime de economia familiar).",
+        "Comprovante de residência (em aldeia ou área rural sem conta de consumo em nome próprio, suprível por declaração da FUNAI, da liderança indígena/comunitária ou cadastro de saúde indígena)."
       ],
       "documentosComplementares": [
         "Notas fiscais de venda de produtos.",
         "Bloco de produtor.",
-        "Certidão de nascimento.",
-        "Registro Administrativo de Nascimento de Indígena (RANI).",
-        "Outros documentos que ajudem a provar a atividade rural."
+        "Certidão de nascimento ou casamento.",
+        "Carteira de vacinação dos filhos (com registro de atendimento na aldeia) e certidão/declaração de matrícula escolar dos filhos em escola rural ou indígena (indícios de prova material de atividade rural).",
+        "Declarações de lideranças comunitárias e outros documentos que ajudem a comprovar a atividade rural."
       ],
       "alertas": [
-        "Confira a idade antes de montar a pasta: sem 60 anos (homem) ou 55 anos (mulher), o direito ainda não existe."
+        "Confira a idade antes de montar a pasta: sem 60 anos (homem) ou 55 anos (mulher), o direito ainda não existe.",
+        "O RANI auxilia na identificação do indígena, mas não prova sozinho o tempo de atividade rural — junte certidão da FUNAI e provas do trabalho na comunidade.",
+        "Na falta de comprovante de residência tradicional na aldeia, utilize declaração da FUNAI, da liderança local ou cadastro de saúde indígena (DSEI/SIASI).",
+        "Verifique se há necessidade de intérprete/apoio de liderança local ou representação legal (menor ou incapaz).",
+        "Documento recente não impede o pedido: a Súmula 577 do STJ permite reconhecer tempo rural anterior ao documento mais antigo apresentado, desde que haja prova testemunhal convincente em juízo (arrole lideranças ou vizinhos).",
+        "Dica probatória: a carteira de vacinação dos filhos com registros feitos na aldeia e a certidão de matrícula escolar em escola rural ou indígena servem como indício de prova material da atividade rural."
       ],
       "palavrasChave": [
         "aposentadoria",
@@ -44,48 +50,60 @@
         "segurado especial",
         "CEAR",
         "RANI",
+        "FUNAI",
+        "aldeia",
         "180 meses",
         "pescador",
-        "extrativista"
+        "extrativista",
+        "Súmula 577"
       ],
-      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 1",
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 1; Lei 8.213/1991, arts. 39 e 48; Súmula 577 do STJ.",
       "status": "rascunho",
       "revisadoEm": "2026-11-29"
     },
     {
       "id": "salario-maternidade-rural-indigena",
       "titulo": "Salário-maternidade rural / indígena",
-      "resumo": "Benefício para a segurada que se afasta por nascimento de filho, aborto não criminoso, adoção ou guarda judicial.",
+      "resumo": "Benefício de 120 dias (ou 2 semanas no aborto não criminoso) para a segurada que se afasta por parto (inclusive natimorto), aborto espontâneo, adoção ou guarda judicial para fins de adoção.",
       "projeto": [
         "caminho-do-acordo"
       ],
       "categoria": "beneficio",
       "requisitos": [
-        "Afastamento por nascimento de filho(a), aborto não criminoso, adoção ou guarda judicial.",
-        "Segurada rural (indígena): comprovar atividade rural antes do parto. CONFERIR: período mínimo de atividade exigido (a lei fala em 10 meses imediatamente anteriores ao parto para a segurada especial)."
+        "Parto (inclusive natimorto), aborto espontâneo (não criminoso), adoção ou guarda judicial para fins de adoção de criança. O benefício pode ser requerido antes do nascimento, a partir de 28 dias antes da data prevista do parto, mediante atestado médico específico (art. 71 da Lei nº 8.213/1991).",
+        "Segurada especial (rural ou indígena): comprovar o exercício de atividade rural em regime de economia familiar antes do parto."
       ],
       "quemTemDireito": [
-        "Todos os segurados, urbanos e rurais.",
-        "Segurados rurais (indígenas): com comprovação de atividade rural antes do parto."
+        "Seguradas do RGPS (urbanas e rurais, incluindo a segurada especial e a indígena em economia familiar).",
+        "Segurado(a) que adotar ou obtiver guarda judicial para fins de adoção de criança.",
+        "Cônjuge ou companheiro(a) segurado(a) sobrevivente, em caso de falecimento da titular (salvo óbito do filho ou abandono)."
       ],
-      "carencia": "O manual não informa a carência. CONFERIR.",
-      "preencherNoNomeDe": "Da mãe.",
+      "carencia": "Independe de carência (STF, ADIs 2110 e 2111, julgadas em 21/03/2024). Para a segurada especial, continua necessário comprovar o exercício de atividade rural, ainda que de forma descontínua, antes do evento. CONFERIR: o período mínimo exigido. A Lei 8.213/1991 (art. 39, parágrafo único) fala em 12 meses imediatamente anteriores; o Decreto 3.048/1999 (art. 93, § 2º) fala em 10 meses; e há decisões que, após as ADIs, aplicam critério mais brando. Confirmar a orientação adotada no acordo.",
+      "preencherNoNomeDe": "Da mãe (ou do(a) adotante/guardião(ã) ou cônjuge/companheiro(a) sobrevivente, conforme o caso).",
       "documentosEssenciais": [
         "Documento de identificação com foto e CPF.",
-        "Extrato do CNIS.",
-        "Certidão de nascimento do filho.",
-        "Conforme o caso: termo de guarda ou decisão judicial de adoção; atestado médico em caso de aborto não criminoso.",
-        "Certidão de Exercício de Atividade Rural (CEAR)."
+        "Registro Administrativo de Nascimento Indígena (RANI) ou certidão emitida pela FUNAI (quando indígena, para identificação).",
+        "Extrato do CNIS (a ausência de contribuições no CNIS é normal para o segurado especial em regime de economia familiar).",
+        "Certidão de nascimento do filho (ou certidão de óbito, no caso de natimorto) — ou atestado médico específico, quando requerido a partir de 28 dias antes da data prevista do parto.",
+        "Conforme o caso: termo de guarda para fins de adoção ou nova certidão/decisão de adoção; atestado médico em caso de aborto espontâneo.",
+        "Certidão de Exercício de Atividade Rural (CEAR) ou certidão/declaração da FUNAI sobre a atividade rural.",
+        "Comprovante de residência (em aldeia ou área rural sem conta de consumo em nome próprio, suprível por declaração da FUNAI, da liderança indígena/comunitária ou cadastro de saúde indígena)."
       ],
       "documentosComplementares": [
-        "Registro Administrativo de Nascimento de Indígena (RANI).",
-        "Carteira de vacinação do filho.",
-        "Caderneta da gestante.",
+        "Carteira de vacinação do filho (serve também como indício de prova material de atividade rural/comunitária quando registrar vacinação na aldeia).",
+        "Certidão ou declaração de matrícula escolar de outro filho em escola rural ou indígena (indício de prova material da atividade rural da mãe).",
+        "Caderneta da gestante (especialmente útil nos pedidos feitos antes do parto ou para comprovar atendimento na aldeia).",
         "Certidão de casamento.",
         "Outros documentos que ajudem a provar a atividade rural."
       ],
       "alertas": [
-        "A inicial deve ser preenchida no nome da mãe."
+        "Em regra, a inicial deve ser preenchida no nome da mãe.",
+        "Pedido antes do parto: é possível requerer o salário-maternidade a partir de 28 dias antes da data prevista do parto, apresentando atestado médico específico (art. 71 da Lei nº 8.213/1991).",
+        "O RANI auxilia na identificação do indígena, mas deve ser acompanhado de documentos que comprovem a atividade rural.",
+        "Dica probatória: a carteira de vacinação com registros feitos na aldeia e a certidão de matrícula escolar de outro filho em escola rural ou indígena servem como início de prova material da atividade rural.",
+        "Na falta de comprovante de residência tradicional na aldeia, utilize declaração da FUNAI, da liderança local ou cadastro de saúde indígena (DSEI/SIASI).",
+        "Verifique se há necessidade de intérprete/apoio de liderança local ou representação legal (mãe adolescente ou incapaz).",
+        "Se o início de prova material da atividade rural for muito próximo ao parto, a Súmula 577 do STJ permite estender a comprovação para período anterior mediante prova testemunhal convincente."
       ],
       "palavrasChave": [
         "salário-maternidade",
@@ -97,42 +115,55 @@
         "aborto",
         "rural",
         "indígena",
-        "mãe"
+        "RANI",
+        "FUNAI",
+        "aldeia",
+        "mãe",
+        "Súmula 577"
       ],
-      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 2",
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 2; Lei 8.213/1991, arts. 39 (parágrafo único), 71, 71-A e 71-B; STF, ADIs 2110 e 2111.",
       "status": "rascunho",
       "revisadoEm": "2026-11-29"
     },
     {
       "id": "pensao-por-morte",
       "titulo": "Pensão por morte",
-      "resumo": "Benefício dos dependentes de segurado falecido (ou com morte presumida) que mantinha a qualidade de segurado.",
+      "resumo": "Benefício devido aos dependentes do segurado que falecer (ou tiver morte presumida declarada), aposentado ou com qualidade de segurado.",
       "projeto": [
         "caminho-do-acordo"
       ],
       "categoria": "beneficio",
       "requisitos": [
-        "Óbito ou morte presumida do segurado que mantinha a qualidade de segurado."
+        "Óbito ou morte presumida (por ausência ou desaparecimento) do segurado que era aposentado ou mantinha a qualidade de segurado."
       ],
       "quemTemDireito": [
-        "Classe 1: cônjuge, companheiro(a) (união estável) e filhos menores de 21 anos ou inválidos/com deficiência. A dependência econômica é presumida.",
+        "Classe 1: cônjuge, companheiro(a) (união estável) e filho não emancipado menor de 21 anos, inválido ou com deficiência intelectual, mental ou grave (equiparam-se a filho o enteado, o menor sob tutela e o menor sob guarda judicial, comprovada a dependência econômica). Para cônjuge/companheiro(a) e filhos, a dependência econômica é presumida. CONFERIR: o menor sob guarda foi incluído pelo STF (ADIs 4878 e 5083), mas a EC 103/2019 (art. 23, § 6º) limita a equiparação a enteado e menor tutelado nas pensões por óbitos posteriores a ela; a aplicação nesse caso está em debate.",
         "Classe 2: pais do segurado falecido. A dependência econômica precisa ser comprovada.",
-        "Irmãos menores de 21 anos ou inválidos/com deficiência. A dependência econômica precisa ser comprovada. CONFERIR: o manual lista os irmãos junto da classe 2; na lei eles formam outra classe, que só tem direito na ausência das anteriores."
+        "Classe 3: irmão não emancipado menor de 21 anos, inválido ou com deficiência intelectual, mental ou grave. A dependência econômica precisa ser comprovada, e os irmãos só têm direito na ausência de dependentes das classes 1 e 2."
       ],
-      "carencia": "O benefício em si não exige carência. CONFERIR: o tempo de casamento ou de união estável e o número de contribuições do segurado influenciam a duração da pensão do cônjuge ou companheiro(a).",
+      "carencia": "Independe de carência. Para cônjuge ou companheiro(a), a duração será de apenas 4 meses se o segurado não tiver vertido 18 contribuições mensais ou se o casamento/união estável tiver menos de 2 anos na data do óbito (salvo óbito por acidente de qualquer natureza ou doença profissional/do trabalho); cumpridos ambos os requisitos, a duração segue a tabela por idade do dependente. CONFERIR: como contar as 18 contribuições mensais quando o segurado é especial ou indígena e não recolhe contribuições.",
       "preencherNoNomeDe": "Do dependente.",
       "documentosEssenciais": [
         "Identificação dos dependentes requerentes (RG e CPF).",
-        "Certidão de óbito do segurado (ou sentença de morte presumida).",
-        "Extrato do CNIS do falecido.",
-        "Certidão de Exercício de Atividade Rural (CEAR) do falecido.",
+        "Certidão de óbito do segurado (ou sentença declaratória de ausência / prova hábil de desaparecimento na morte presumida).",
+        "Extrato do CNIS do falecido (a ausência de contribuições no CNIS é normal para o segurado especial em regime de economia familiar).",
+        "Certidão de Exercício de Atividade Rural (CEAR) ou certidão/declaração da FUNAI do falecido (se segurado especial/indígena).",
+        "Comprovante de residência dos dependentes (em aldeia ou área rural sem conta de consumo em nome próprio, suprível por declaração da FUNAI, da liderança indígena/comunitária ou cadastro de saúde indígena).",
         "Cônjuge: certidão de casamento.",
-        "Companheiro(a): documentos que comprovem a união estável (comprovantes de residência no mesmo nome, conta conjunta etc.)."
+        "Companheiro(a): documentos que comprovem a união estável (comprovantes de residência/declaração comunitária no mesmo endereço, conta conjunta, certidão de nascimento de filhos em comum etc.)."
       ],
-      "documentosComplementares": [],
+      "documentosComplementares": [
+        "Registro Administrativo de Nascimento Indígena (RANI) ou certidão da FUNAI (quando indígena).",
+        "Carteira de vacinação dos filhos (com registro de atendimento na aldeia) e certidão/declaração de matrícula escolar dos filhos em escola rural ou indígena (indícios de prova material de atividade rural).",
+        "Comprovantes de dependência econômica (obrigatórios para pais, irmãos e equiparados a filho)."
+      ],
       "alertas": [
-        "A inicial deve ser preenchida no nome do dependente.",
-        "Dependência econômica: presumida para a classe 1; precisa ser comprovada para pais e irmãos."
+        "A inicial deve ser preenchida no nome do dependente (representado ou assistido se menor de idade ou incapaz).",
+        "Exclusão entre classes: a existência de dependentes na classe 1 exclui pais (classe 2) e irmãos (classe 3); a existência de pais exclui irmãos.",
+        "Dependência econômica: presumida para cônjuge, companheiro(a) e filhos; precisa ser comprovada para equiparados a filho, pais e irmãos.",
+        "Na falta de comprovante de residência tradicional na aldeia, utilize declaração da FUNAI, da liderança local ou cadastro de saúde indígena (DSEI/SIASI).",
+        "Dica probatória: a carteira de vacinação dos filhos com registros na aldeia e a certidão de matrícula em escola rural ou indígena servem como indício de prova material da atividade rural do falecido.",
+        "Se os documentos rurais do falecido forem recentes, a Súmula 577 do STJ permite comprovar atividade rural anterior ao documento mais antigo por meio de prova testemunhal convincente."
       ],
       "palavrasChave": [
         "pensão",
@@ -145,44 +176,55 @@
         "filhos",
         "pais",
         "irmãos",
-        "morte presumida"
+        "morte presumida",
+        "aldeia",
+        "Súmula 577"
       ],
-      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 3",
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 3; Lei 8.213/1991, arts. 16 e 77; STF, ADIs 4878 e 5083.",
       "status": "rascunho",
       "revisadoEm": "2026-11-29"
     },
     {
       "id": "auxilio-reclusao",
       "titulo": "Auxílio-reclusão",
-      "resumo": "Benefício dos dependentes do segurado de baixa renda que está preso em regime fechado.",
+      "resumo": "Benefício no valor de 1 salário-mínimo devido aos dependentes do segurado de baixa renda recolhido à prisão em regime fechado.",
       "projeto": [
         "caminho-do-acordo"
       ],
       "categoria": "beneficio",
       "requisitos": [
-        "O segurado deve estar efetivamente preso, em regime fechado. Regime aberto ou semiaberto não dá direito ao benefício.",
-        "Baixa renda: o segurado especial em economia familiar (subsistência), sem salário de contribuição no CNIS, é enquadrado como baixa renda (renda considerada zero na data da prisão).",
-        "Sem renda acumulada: o preso não pode receber remuneração de empresa, benefício por incapacidade (como auxílio-doença) ou aposentadoria do INSS durante o cárcere."
+        "O segurado deve estar efetivamente recolhido à prisão em regime fechado (inclusive prisão cautelar em flagrante ou preventiva). Regime aberto ou semiaberto não dá direito ao benefício.",
+        "Baixa renda: aferida pela média dos salários de contribuição dos 12 meses anteriores ao recolhimento à prisão (enquadrando-se o segurado especial em regime de economia familiar que não aufira renda acima do limite legal).",
+        "Sem renda ou benefício incompatível: o segurado preso não pode receber remuneração de empresa nem estar em gozo de auxílio por incapacidade temporária, pensão por morte, salário-maternidade, aposentadoria ou abono de permanência em serviço."
       ],
       "quemTemDireito": [
-        "Classe 1: cônjuge, companheiro(a) (união estável) e filhos menores de 21 anos ou inválidos/com deficiência. A dependência econômica é presumida.",
-        "Classe 2: pais do segurado. A dependência econômica precisa ser comprovada. CONFERIR: o manual diz \"segurado falecido\"; o texto parece copiado da pensão por morte.",
-        "Irmãos menores de 21 anos ou inválidos/com deficiência. A dependência econômica precisa ser comprovada. CONFERIR: classe dos irmãos, como na pensão por morte."
+        "Classe 1: cônjuge, companheiro(a) (união estável) e filho não emancipado menor de 21 anos, inválido ou com deficiência intelectual, mental ou grave (e equiparados, comprovada a dependência). Para cônjuge/companheiro(a) e filhos, a dependência econômica é presumida.",
+        "Classe 2: pais do segurado preso. A dependência econômica precisa ser comprovada.",
+        "Classe 3: irmão não emancipado menor de 21 anos, inválido ou com deficiência intelectual, mental ou grave. A dependência econômica precisa ser comprovada, e os irmãos só têm direito na ausência de dependentes das classes 1 e 2."
       ],
-      "carencia": "24 meses de atividade rural (segurado especial) imediatamente anteriores à data da prisão.",
+      "carencia": "24 contribuições mensais (ou 24 meses de atividade rural/indígena em regime de economia familiar para segurado especial).",
       "preencherNoNomeDe": "Do dependente.",
       "documentosEssenciais": [
-        "Atestado de Permanência Carcerária (ou declaração de cárcere), emitido pela unidade prisional, atestando o efetivo recolhimento e o regime fechado.",
+        "Certidão judicial que ateste o recolhimento efetivo à prisão em regime fechado (ou Atestado de Permanência Carcerária emitido pela unidade prisional).",
         "Documentos de identificação (RG e CPF) dos dependentes.",
-        "Documento que comprove o parentesco ou vínculo: certidão de casamento, escritura de união estável ou certidão de nascimento dos filhos.",
-        "Certidão de Exercício de Atividade Rural (CEAR) dos dependentes e do preso.",
-        "Extrato do CNIS dos dependentes e do preso."
+        "Documento que comprove o parentesco ou vínculo: certidão de casamento, documentos de união estável ou certidão de nascimento dos filhos.",
+        "Certidão de Exercício de Atividade Rural (CEAR) ou certidão/declaração da FUNAI do segurado preso (se segurado especial/indígena).",
+        "Comprovante de residência dos dependentes (em aldeia ou área rural sem conta de consumo em nome próprio, suprível por declaração da FUNAI, da liderança indígena/comunitária ou cadastro de saúde indígena).",
+        "Extrato do CNIS do segurado preso e dos dependentes (a ausência de contribuições no CNIS é normal para o segurado especial em regime de economia familiar)."
       ],
-      "documentosComplementares": [],
+      "documentosComplementares": [
+        "Registro Administrativo de Nascimento Indígena (RANI) ou certidão da FUNAI (quando indígena).",
+        "Carteira de vacinação dos filhos (com registro de atendimento na aldeia) e certidão/declaração de matrícula escolar dos filhos em escola rural ou indígena (indícios de prova material de atividade rural).",
+        "Comprovantes de dependência econômica (obrigatórios para pais, irmãos e equiparados a filho)."
+      ],
       "alertas": [
-        "O atestado de permanência carcerária deve ser renovado a cada 3 meses junto ao INSS.",
+        "Para manutenção do benefício, o atestado de permanência carcerária em regime fechado deve ser renovado trimestralmente (a cada 3 meses) junto ao INSS, até a disponibilização de base eletrônica pelo CNJ.",
         "Regime aberto ou semiaberto não dá direito ao benefício.",
-        "A inicial deve ser preenchida no nome do dependente."
+        "A inicial deve ser preenchida no nome do dependente (representado ou assistido se menor de idade ou incapaz).",
+        "A existência de dependentes em classe anterior exclui os dependentes das classes seguintes.",
+        "Na falta de comprovante de residência tradicional na aldeia, utilize declaração da FUNAI, da liderança local ou cadastro de saúde indígena (DSEI/SIASI).",
+        "Dica probatória: a carteira de vacinação dos filhos com registros na aldeia e a certidão de matrícula em escola rural ou indígena servem como indício de prova material da atividade rural do segurado preso.",
+        "Se os documentos rurais do preso não cobrirem todos os 24 meses anteriores à prisão, a Súmula 577 do STJ permite reconhecer tempo anterior ao documento mais antigo mediante prova testemunhal convincente."
       ],
       "palavrasChave": [
         "auxílio-reclusão",
@@ -193,9 +235,11 @@
         "regime fechado",
         "baixa renda",
         "dependente",
-        "atestado carcerário"
+        "atestado carcerário",
+        "aldeia",
+        "Súmula 577"
       ],
-      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 4",
+      "fonte": "Manual do Itinerante, Caminho do Acordo (LAPREVS, 2026), seção 4; Lei 8.213/1991, arts. 25 e 80; IN PRES/INSS 128/2022.",
       "status": "rascunho",
       "revisadoEm": "2026-11-29"
     }
