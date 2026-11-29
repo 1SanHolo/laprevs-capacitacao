@@ -7,21 +7,28 @@
   --fonte-principal: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
   --fonte-titulos: var(--fonte-principal);
 
-  /* Cores institucionais */
-  --cor-primaria: #16324f;
-  --cor-primaria-escura: #0f2338;
-  --cor-primaria-suave: #e9eff5;
-  --cor-destaque: #b88424;
+  /* Identidade visual institucional */
+  --cor-cabecalho-fundo: #e4f0fe;
+  --cor-cabecalho-borda: #5a89bd;
+  --cor-titulo: #1b3f6b;
+
+  --cor-primaria: #2a62a0;
+  --cor-primaria-escura: #1b3f6b;
+  --cor-primaria-suave: #e4f0fe;
+
+  /* Cor de apoio (apenas detalhes decorativos: bordas, ícones, fundos com texto escuro) */
+  --cor-apoio: #899c66;
+  --cor-apoio-suave: #eef4e3;
 
   /* Cores por trilha (cada trilha possui uma cor principal e uma cor de fundo suave) */
-  --cor-trilha-nucleo-comum: #1b4965;
-  --cor-trilha-nucleo-comum-suave: #e8f1f5;
+  --cor-trilha-nucleo-comum: #2a62a0;
+  --cor-trilha-nucleo-comum-suave: #e4f0fe;
 
-  --cor-trilha-caminho-do-acordo: #146c43;
-  --cor-trilha-caminho-do-acordo-suave: #e8f5ee;
+  --cor-trilha-caminho-do-acordo: #4f6b1a;
+  --cor-trilha-caminho-do-acordo-suave: #eef4e3;
 
-  --cor-trilha-jefi-pop-rua: #8a4b08;
-  --cor-trilha-jefi-pop-rua-suave: #fdf3e7;
+  --cor-trilha-jefi-pop-rua: #8a4b12;
+  --cor-trilha-jefi-pop-rua-suave: #fbf0e6;
 
   /* Superfícies e texto (alto contraste WCAG AA+) */
   --cor-fundo: #f5f7fa;
@@ -30,6 +37,7 @@
   --cor-texto: #161e29;
   --cor-texto-suave: #475569;
   --cor-borda: #cbd5e1;
+  --cor-borda-controle: #64748b;
 
   /* Estados de progresso */
   --cor-estado-afazer-texto: #334155;
@@ -40,14 +48,14 @@
   --cor-estado-concluido-fundo: #dcfce7;
 
   /* Alertas / Pegadinhas */
-  --cor-alerta-borda: #b45309;
+  --cor-alerta-borda: #8a4b12;
   --cor-alerta-fundo: #fffbeb;
   --cor-alerta-texto: #78350f;
 
   /* Acessibilidade e foco */
-  --cor-foco: #0b5ed7;
-  --sombra-cartao: 0 1px 3px rgba(15, 35, 56, 0.08);
-  --sombra-elevada: 0 8px 24px rgba(15, 35, 56, 0.14);
+  --cor-foco: #2a62a0;
+  --sombra-cartao: 0 1px 3px rgba(27, 63, 107, 0.08);
+  --sombra-elevada: 0 8px 24px rgba(27, 63, 107, 0.14);
 
   /* Dimensões e espaçamentos */
   --raio-borda: 12px;

@@ -25,6 +25,7 @@
 
 .hero-banner {
   background-color: var(--cor-primaria);
+  border-bottom: 4px solid var(--cor-apoio);
   color: #ffffff;
   border-radius: var(--raio-borda);
   padding: 1.5rem;
@@ -41,7 +42,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #fde68a;
+  color: var(--cor-cabecalho-fundo);
   margin-bottom: 0.5rem;
 }
 
@@ -119,7 +120,9 @@
 
 .btn[aria-disabled="true"],
 .btn:disabled {
-  opacity: 0.45;
+  background-color: var(--cor-estado-afazer-fundo);
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda-controle);
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -187,7 +190,7 @@
   height: 10px;
   border-radius: var(--raio-pilula);
   background-color: var(--cor-superficie-alt);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-borda-controle);
   overflow: hidden;
 }
 
@@ -263,7 +266,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background-color: #0f2338;
+  background-color: var(--cor-titulo);
   color: #ffffff;
   border-radius: var(--raio-borda);
   overflow: hidden;
@@ -287,7 +290,7 @@
 .video-placeholder-banner {
   width: 100%;
   min-height: 56px;
-  background-color: #0f2338;
+  background-color: var(--cor-titulo);
   color: #ffffff;
   border-radius: var(--raio-borda);
   display: flex;
@@ -378,7 +381,7 @@
   min-height: var(--toque-minimo);
   padding: 0.625rem 0.875rem;
   border-radius: 10px;
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-borda-controle);
   background-color: var(--cor-superficie);
 }
 
@@ -392,7 +395,7 @@
   min-height: var(--toque-minimo);
   padding: 0.45rem 0.9rem;
   border-radius: var(--raio-pilula);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-borda-controle);
   background-color: var(--cor-superficie);
   font-weight: 600;
   font-size: 0.875rem;
@@ -442,7 +445,7 @@
   gap: 0.75rem;
   min-height: var(--toque-minimo);
   padding: 0.875rem 1rem;
-  border: 1.5px solid var(--cor-borda);
+  border: 1.5px solid var(--cor-borda-controle);
   border-radius: 10px;
   background-color: var(--cor-superficie);
   cursor: pointer;
@@ -879,7 +882,7 @@
   text-transform: uppercase;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-titulo);
   color: #ffffff;
 }
 
@@ -932,7 +935,7 @@
   min-height: var(--toque-minimo);
   padding: 0.75rem 0.875rem;
   border-radius: 10px;
-  border: 1.5px solid var(--cor-borda);
+  border: 1.5px solid var(--cor-borda-controle);
   background-color: var(--cor-superficie);
   text-align: left;
   cursor: pointer;
